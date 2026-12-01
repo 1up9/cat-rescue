@@ -217,6 +217,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const CONFIG={
   welcomeMs:2500,
   stageCats:[5,12,20,30], fieldMin:4, fieldCount:6, hitPadding:6, touchHalo:8.5, missRecovery:.50, scoopRadius:48, stepGain:.05,
+  catSize:{scales:[1.10,1.20,1.30],weights:[1,2,2],variation:[.97,1.03]},
   netsPerCat:1.2, scratchRate:.10, netRefill:3, lureSeconds:5,
   lawnStarters:3, walkSpeed:[43,66], runSpeed:[133,170], runChance:.16, roamTurnChance:.52, faceTime:[.78,1.13], restRisk:.26,
   elusive:{breeds:['波斯猫','无毛猫','阿比西尼亚猫','狸花'],pace:1.5,peekScale:.45,peekBounds:[.42,.75]},
@@ -234,7 +235,7 @@ const CONFIG={
   pullRadius:64, feedingWindow:6, lastBeat:.40,
   handoffDelay:1.15, receiptTime:1.30, comboWindow:5.2, comboBeat:3, gearOfferLevel:3,
   hitStop:.048, groupStop:.094, recoilTime:.08, shakeRange:7, shakeDecay:3.7,
-  captureLift:{peakScale:1.80,height:23,popTime:.045,portraitScale:.58},
+  captureLift:{peakScale:1.80,tapPeakScale:2,height:23,popTime:.045,portraitScale:.58},
   coinTiers:{
     0:{name:'常见',coins:1,light:'#ffe4a0',ink:'#604126'},
     1:{name:'少见',coins:3,light:'#e5f8f4',ink:'#365e64'},
@@ -1858,6 +1859,7 @@ function effect(kind,x,y,duration,extra={}){
   game.effects.push({kind,x,y,start:game.t,duration,...extra});
 }
 let lastPickup=null;
+const liftPeak=flight=>flight.scoop?CONFIG.captureLift.tapPeakScale:CONFIG.captureLift.peakScale;
 function showPickup(kind,amount,point,caught){
   const layer=$('pickups'),x=view.ox+(point.x+feel.x)*view.s,y=view.oy+(point.y+feel.y)*view.s;
   if(!lastPickup?.node.isConnected||lastPickup.time!==game.t||Math.hypot(lastPickup.x-x,lastPickup.y-y)>1){
@@ -1881,7 +1883,7 @@ function showPickup(kind,amount,point,caught){
   row.total+=amount;row.value.textContent=row.total?'+'+row.total:'已满';
   const w=tag.node.offsetWidth,h=tag.node.offsetHeight,left=clamp(x-w/2,8,view.w-w-8);
   if(caught?.flight){
-    const ears=caught.flight.sy-54*caught.size*CONFIG.captureLift.peakScale;
+    const ears=caught.flight.sy-54*caught.size*liftPeak(caught.flight);
     tag.gap=Math.max(tag.gap,(point.y-ears)*view.s+6);
   }
   let top=y-h-tag.gap;
@@ -1944,7 +1946,8 @@ function dispatchCargo(){
   if(game.ranks.dispatch)game.ammo=Math.min(ammoLimit(),game.ammo+1);
 }
 function newCat(breed=weighted(breedWeights)){
-  const c={id:game.nextId++,breed,variant:randInt(0,2),size:pick([.87,1,1.14])*rnd(.97,1.03),seed:rnd(0,22),temper:rnd(.83,1.2),
+  const {scales,weights,variation}=CONFIG.catSize;
+  const c={id:game.nextId++,breed,variant:randInt(0,2),size:scales[weighted(weights)]*rnd(...variation),seed:rnd(0,22),temper:rnd(.83,1.2),
     face:1,travelView:'side',gait:rnd(0,TAU),speed:0,x:0,y:0,spot:-1,lastHide:-1,target:-1,route:[],legsLeft:0,state:'field',mode:'hidden',until:0};
   game.cats.push(c);return c;
 }
@@ -1958,8 +1961,6 @@ function seedStage(){
     const needOrange=i===goal-1&&goal>=20&&!game.cats.some(c=>c.breed===1);
     shelterCat(newCat(needOrange?1:weighted(breedWeights)));
   }
-  // The big orange in a large flock already has its full size when seen on the lawn.
-  if(goal>=20)game.cats.find(c=>c.breed===1).size=1.25;
   fillField(true);
 }
 function freeHides(c){
@@ -2710,7 +2711,7 @@ function activateWind(){
   game.windCharges--;
   dispatchCargo();trialMark('firstWind');game.windTried=true;game.route=route;
   game.wind={phase:'ready',points,held:[],until:game.t+CONFIG.feedingWindow+1.45+2*game.ranks.longMeal,trail:[]};bellSound();
-  const orange=members.find(c=>c.fat)||members.find(c=>c.breed===1);
+  const orange=members.find(c=>c.fat)??members.filter(c=>c.breed===1).sort((a,b)=>b.size-a.size)[0];
   if(orange){const mainCluster=Math.min(2,members.length-1);[members[members.indexOf(orange)],members[mainCluster]]=[members[mainCluster],orange];}
   members.forEach((c,i)=>{c.fat=c===orange;c.state='field';c.wave=true;c.passer=c.lesson=false;c.spot=c.target=-1;c.route=[];const home=points[i%points.length],rank=Math.floor(i/points.length);
     c.home={x:home.x+(rank%3-1)*18+rnd(-3,3),y:home.y+(Math.floor(rank/3)-.5)*17+rnd(-2,2)};
@@ -2849,16 +2850,16 @@ function showCat(g,c,x,y,scale,pose,face=c.face,kick=0,rotation=0){
   }else catArt(g,c,pose,time,kick);
   g.restore();
 }
-const coverStamp=document.createElement('canvas');
-coverStamp.width=coverStamp.height=240;
+const coverSpan=144,coverStamp=document.createElement('canvas');
+coverStamp.width=coverStamp.height=coverSpan*2;
 const coverInk=coverStamp.getContext('2d');
 function drawCoveredCat(g,c,pose,sink){
-  const top=c.y+sink-60,left=c.x-60;
-  coverInk.setTransform(1,0,0,1,0,0);coverInk.clearRect(0,0,240,240);
-  coverInk.setTransform(2,0,0,2,120,120);pen(coverInk);
+  const top=c.y+sink-coverSpan/2,left=c.x-coverSpan/2,size=coverStamp.width;
+  coverInk.setTransform(1,0,0,1,0,0);coverInk.clearRect(0,0,size,size);
+  coverInk.setTransform(2,0,0,2,coverSpan,coverSpan);pen(coverInk);
   showCat(coverInk,c,0,0,1,pose);
-  maskCover(coverInk,240,240,(coverEdge(c)-top)*2,sink,c.size,2);
-  g.drawImage(coverStamp,left,top,120,120);
+  maskCover(coverInk,size,size,(coverEdge(c)-top)*2,sink,c.size,2);
+  g.drawImage(coverStamp,left,top,coverSpan,coverSpan);
 }
 function glanceDirection(glance,age){
   const phase=Math.max(0,age-.09)%glance.repeat;
@@ -2893,7 +2894,7 @@ function drawCat(g,c){
   if(air){
     const f=c.flight,age=f.u*f.duration,lift=clamp(age/f.recoil,0,1),soft=softFX();
     pose=age<=f.recoil?'lifted':'fly';
-    const peak=1+(CONFIG.captureLift.peakScale-1)*(soft ? .45 : 1);
+    const peak=1+(liftPeak(f)-1)*(soft ? .45 : 1);
     const pop=clamp(Math.max(age,game.visual-f.liftAt)/Math.min(f.recoil,CONFIG.captureLift.popTime),0,1);
     const near=1+(peak-1)*lerp(.76,1,easeOut(pop));
     // Linear depth produces reciprocal apparent size. At the cushion this is exactly one.
@@ -3185,7 +3186,7 @@ function render(){
   for(const c of airborne)drawCat(ctx,c);
   drawBalloon(ctx);drawEffects(ctx);drawImpacts(ctx);drawNozzle(ctx);drawCoinPops(ctx);haulTicket(ctx);
   if(!game.caughtOnce&&!game.modal&&round.phase!=='closing'){
-    const first=game.cats.find(c=>c.lesson&&c.state==='field');if(first){const x=first.x,y=first.y-42+Math.sin(game.visual*3)*2;
+    const first=game.cats.find(c=>c.lesson&&c.state==='field');if(first){const x=first.x,y=first.y-42*first.size+Math.sin(game.visual*3)*2;
       panel(ctx,x-35,y-13,70,18,6,'#fff6ddee','#819070',1);label(ctx,'点我上车',x,y-4,12);line(ctx,[x-3,y+6,x,y+9,x+3,y+6],'#798764',1.2);}
   }
 }
