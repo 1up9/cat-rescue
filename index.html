@@ -48,69 +48,129 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 .bar{height:6px;overflow:hidden;background:var(--sage);border:1px solid var(--line);border-radius:10px}.bar i{display:block;height:100%;width:0;background:var(--green);border-radius:inherit}#van-meter .bar{margin-top:2px;height:4px}#van-meter.full .van-card{background:var(--warm)}
 #toast{position:absolute;left:50%;top:calc(54px + env(safe-area-inset-top));z-index:2;transform:translateX(-50%);max-width:94%;width:max-content;border:1.5px solid var(--paper);color:var(--paper);background:var(--green);box-shadow:0 2px 0 var(--shade);border-radius:14px;padding:5px 12px;font-size:13px;font-weight:740;text-align:center;pointer-events:none}
 #pickups{position:absolute;inset:0;z-index:3;pointer-events:none}
+#aim-hint{position:absolute;inset:calc(clamp(83px,13dvh,112px) + env(safe-area-inset-top)) 0 auto;z-index:3;display:flex;justify-content:center;pointer-events:none}
+.aim-hint-card{
+  --mascot:clamp(45px,13vw,57px);position:relative;display:flex;align-items:center;
+  min-height:calc(var(--mascot) - 7px);margin-left:calc(var(--mascot) * .22);
+  padding:0 14px 0 calc(var(--mascot) * .92);border:1.5px solid #2b231a;border-radius:12px;
+  background:#ffd500;color:#211a0a;box-shadow:0 0 0 2px #fff8e4,0 3px 5px #344a4138;
+  font-size:clamp(14px,4.05vw,18px);font-weight:850;white-space:nowrap;
+  animation:aim-hint-shake 360ms ease-out both;
+}
+.aim-hint-card canvas{
+  position:absolute;left:calc(var(--mascot) * -.22);top:50%;transform:translateY(-50%);
+  width:var(--mascot);height:var(--mascot);border:1.5px solid #2b231a;border-radius:50%;
+  background:#ffd500;box-shadow:0 0 0 2px #fff8e4;
+}
+@keyframes aim-hint-shake{
+  0%{transform:translateX(0) scale(.94)}
+  25%{transform:translateX(-3px) rotate(-1deg) scale(1.02)}
+  48%{transform:translateX(3px) rotate(1deg)}
+  72%{transform:translateX(-1.5px) rotate(-.45deg)}
+  100%{transform:translateX(0)}
+}
+@media(prefers-reduced-motion:reduce){.aim-hint-card,.task-card.incoming{animation:none}.task-card{transition:none}}
 .pickup-tag{position:absolute;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;width:max-content;max-width:calc(100% - 16px);padding:3px 10px 4px 5px;border:2px solid #fff0c9;border-radius:13px;background:#294e40;color:#fff5dd;box-shadow:0 2px 0 #465740,0 3px 9px #243a3550;transform-origin:50% 100%;animation:pickup-rise 1.65s both}
 .pickup-tag.has-wind{background:#4a3f58;border-color:#ffdb8a}.pickup-row{display:flex;align-items:center;gap:4px;font:900 clamp(17px,4.8vw,21px)/1.1 var(--game-font);white-space:nowrap}
 .pickup-row canvas{width:33px;height:33px;flex:none}.pickup-row b{color:#ffda82;font-size:1.13em;font-variant-numeric:tabular-nums}
 @keyframes pickup-rise{0%{transform:translateY(6px) scale(.82);opacity:.94}13%{transform:translateY(-2px) scale(1.06);opacity:1}25%,74%{transform:translateY(-2px) scale(1);opacity:1}100%{transform:translateY(-12px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pickup-tag{animation-name:pickup-fade}@keyframes pickup-fade{0%,78%{opacity:1}100%{opacity:0}}}
-.dock{position:absolute;z-index:2;inset:auto 0 0;padding:9px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none}
-.xp-line #xp-rule,.xp-line #xp-value{-webkit-text-stroke:2px #eef0d8;paint-order:stroke fill}
-.xp-line{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:800;line-height:1.15;color:#2a4938;text-shadow:0 1px 2px #fff8df}.lv{color:var(--paper);background:var(--green);border-radius:6px;padding:3px 7px;font-weight:850;text-shadow:none}.xp-line .bar{flex:1;height:7px}.xp-line .bar i{background:repeating-linear-gradient(120deg,var(--orange) 0 6px,var(--gold) 6px 9px);transition:width .18s}#xp-value{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tools{display:flex;align-items:center;gap:6px;margin-top:6px}.tools>.tool{container:slot / inline-size;flex:0 1 95px;height:50px;padding:0;background:#fff6e2ed;box-shadow:0 2px 0 #53654a46;pointer-events:auto}
-#lure.active{background:#ffedbf;color:var(--ink)}#lure.active canvas{filter:none;opacity:1}
-.tool-face{display:flex;justify-content:center;align-items:center;gap:4px}
-.tool{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:43px;background:var(--soft);border:1px solid var(--edge);border-radius:9px;padding:3px;color:var(--ink)}
-.tool canvas{width:29px;height:29px;flex:none}.tool span{min-width:0}.tool b,.tool small{display:block;white-space:nowrap;text-align:left}.tool b{font-size:12px;line-height:1.25}.tool small{font-size:10px;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums}.tool:disabled{background:var(--soft);color:var(--line)}.tool:disabled canvas{filter:grayscale(.8);opacity:.6}.tool.active{background:var(--warm);border:1.5px solid var(--orange)}.tool.ammo{position:relative}.tool .stock{position:absolute;right:-2px;top:-5px;border-radius:7px;padding:1px 4px;background:var(--gold);color:var(--ink);border:1px solid var(--line);font:850 10px/1 var(--game-font)}
-@container slot (max-width:74px){.tool-face{flex-direction:column;gap:1px}.tool-face canvas{width:22px;height:22px}.tool-face b,.tool-face small{text-align:center}.tool-face b{font-size:11px}.tool-face small{font-size:9px}}
-.action{border:1.5px solid var(--green);border-radius:10px;background:var(--gold);box-shadow:0 2px 0 var(--shade);min-height:42px;padding:6px 15px;font-weight:800}
-#sheet{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--veil);padding:14px}.paper{width:min(100%,378px);max-height:100%;overflow:auto;overscroll-behavior:contain;border:2px solid var(--green);border-radius:17px 22px 15px 20px;box-shadow:4px 6px 0 var(--shade);padding:14px}
-.sheet-head{display:flex;align-items:flex-start;gap:6px;justify-content:space-between}.sheet-head h2{font-size:21px;font-weight:900;margin:0}.sheet-head p{font-size:12px;font-weight:600;margin:3px 0 9px;color:var(--green)}.close{min-width:39px;height:37px;border:1px solid var(--edge);border-radius:10px;background:var(--sage);font-weight:750}
-.choices{display:grid;grid-template-columns:1fr;gap:8px}.choice{display:flex;gap:12px;align-items:center;min-height:66px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 12px;text-align:left}.choice:hover,.choice:focus-visible{background:var(--warm)}.choice:active{transform:translateY(1px)}.choice canvas{width:42px;height:42px;flex:none}.choice span{min-width:0}.choice b,.choice small,.choice em{display:block}.choice b{font-size:16px}.choice small{font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}.choice em{font-style:normal;font-size:10px;color:var(--muted);letter-spacing:.04em}
-#bag-items{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 10px}.chip{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--edge);background:var(--warm);border-radius:8px;padding:3px 5px;font-size:11px}.chip canvas{width:18px;height:18px}
+.task-dock{position:absolute;z-index:2;inset:auto 0 0;height:calc(clamp(96px,calc(27vw - 5px),130px) + env(safe-area-inset-bottom));padding:13px max(6px,env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));pointer-events:none}
+#task-cards{height:100%;display:flex;justify-content:center;align-items:end;gap:clamp(4px,1.9vw,10px)}
+.task-card{position:relative;width:clamp(62px,19vw,96px);height:100%;flex:0 0 auto;border:2px solid #fffef4;border-radius:14px;background:#ffbe46;box-shadow:0 2px 0 #6d623a42;text-align:center;
+  display:grid;grid-template-rows:minmax(0,1fr) clamp(24px,6vw,30px);padding:3px;transition:translate .32s cubic-bezier(.5,0,.85,.5),opacity .32s}
+.task-card.leaving{translate:0 145%;opacity:.2}
+.task-portrait{position:relative;border-radius:10px;background:#faf1db;box-shadow:0 3px 0 #ffe28a}
+.task-portrait canvas{position:absolute;inset:auto 0 -12%;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.task-name{align-self:end;color:#352510;font-size:clamp(10px,3.35vw,16px);font-weight:850;line-height:1.16;white-space:nowrap}
+.task-count{position:absolute;z-index:1;top:-16px;left:50%;translate:-50% 0;min-width:41px;padding:2px 4px 3px;border:2px solid #086083;border-radius:9px;background:#08a8e6;
+  box-shadow:0 0 0 2px #fffef4;color:#fff;font:900 clamp(14px,3.8vw,19px)/1 var(--game-font);white-space:nowrap;font-variant-numeric:tabular-nums}
+.task-card.done .task-count{background:#378c59;border-color:#226542}
+.task-card.incoming{animation:task-card-in .32s cubic-bezier(.18,.75,.25,1) both}
+@keyframes task-card-in{from{transform:translateY(65%);opacity:.1}to{transform:translateY(0);opacity:1}}
+#field-tools{position:absolute;z-index:3;left:max(7px,env(safe-area-inset-left));bottom:calc(10px + env(safe-area-inset-bottom));display:grid;gap:7px}
+.field-tool{position:relative;width:44px;height:45px;padding:4px 2px 3px;display:grid;justify-items:center;align-content:center;gap:1px;border:1px solid #71815d;border-radius:11px;background:#fff3d5;box-shadow:0 2px 0 #53654a46;color:#294838}
+.field-tool canvas{width:24px;height:24px}
+.field-tool span{font-size:8.5px;line-height:1;font-weight:850;white-space:nowrap}
+.field-tool .stock{position:absolute;top:-5px;right:-3px;min-width:16px;padding:1px 3px;border:1px solid #7d6945;border-radius:7px;background:#ffda8c;color:#463627;font-size:9px;line-height:1.2}
+.field-tool.active{background:#ffdd85;border-color:#9e6335}
+.field-tool:disabled{opacity:.68}
+#deliveries{position:absolute;z-index:4;inset:0;width:100%;height:100%;pointer-events:none}
+#wrong-catch{position:absolute;z-index:3;top:28%;left:0;right:0;text-align:center;pointer-events:none;color:#b93b30;
+  font:900 clamp(35px,12vw,60px)/1.15 var(--game-font);-webkit-text-stroke:4px #fff6dd;paint-order:stroke fill;text-shadow:0 3px 0 #6631265c}
+#wrong-catch small{display:block;color:#72392d;font-size:.43em;-webkit-text-stroke:2px #fff6dd}
+.action{border:1.5px solid var(--green);border-radius:10px;background:var(--gold);box-shadow:0 2px 0 var(--shade);min-height:42px;padding:6px 9px;font-weight:800}
+#sheet{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--veil);padding:14px}
+.paper{width:min(100%,378px);max-height:100%;overflow:auto;overscroll-behavior:contain;border:2px solid var(--green);border-radius:17px 22px 15px 20px;box-shadow:4px 6px 0 var(--shade);padding:14px}
+.sheet-head{display:flex;align-items:flex-start;gap:6px;justify-content:space-between}.sheet-head h2{font-size:21px;font-weight:900;margin:0}.sheet-head p{font-size:12px;font-weight:600;margin:3px 0 9px;color:var(--green)}
+.close{flex:none;min-width:44px;min-height:44px;white-space:nowrap;padding:4px 8px;border:1px solid var(--edge);border-radius:10px;background:var(--sage);font-weight:750}
+#bag-items{display:flex;gap:5px;margin:2px 0 10px}.chip{display:inline-flex;align-items:center;gap:4px;flex:1;padding:5px 8px;border:1px solid var(--edge);border-radius:8px;background:var(--soft);font-size:11px}.chip canvas{width:29px;height:29px}
 #catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.breed{background:var(--soft);border:1px solid var(--edge);text-align:center;border-radius:8px;padding:3px 1px}.breed.rare{background:var(--warm);border-color:var(--orange)}.breed canvas{height:31px;width:39px;margin:auto}.breed b,.breed small{display:block}.breed b{font-size:11px}.breed small{font-size:9px;color:var(--muted)}
-#end-score{font-weight:850;font-size:36px;color:var(--orange)}#end-info{font-size:14px}#end-panel{text-align:center}
+#end-panel{text-align:center}
 #sheet.clear-end{
-  background:#f9f2dc radial-gradient(circle,#d5cba63d .8px,transparent 1.1px) 0 0 / 12px 12px;
-  padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right));
+  background:#243b2980;backdrop-filter:blur(3px);
+  padding-inline:max(6.7%,env(safe-area-inset-left)) max(6.7%,env(safe-area-inset-right));
+  padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 5dvh);
 }
-#sheet.clear-end .paper{position:relative;z-index:1;width:min(100%,390px);padding:4px 0 10px;border:0;border-radius:0;background:none;box-shadow:none}
+#game:has(#sheet.clear-end:not([hidden])) :is(#park-hud,#van-meter,#dock,#field-tools,#toast,#combo-callout,#pickups){visibility:hidden}
+#sheet.clear-end .paper{
+  container-type:inline-size;width:min(100%,430px);padding:clamp(16px,4.9vw,26px);padding-bottom:clamp(22px,6.9vw,32px);
+  border:2.5px solid #191613;border-radius:clamp(24px,8vw,38px);box-shadow:none;
+  background:#f7f0da radial-gradient(circle,#cdbf962e .75px,transparent .95px) 0 0 / 10px 10px;
+}
 #sheet.clear-end .sheet-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
 #end-confetti{position:absolute;z-index:7;inset:0;width:100%;height:100%;pointer-events:none}
-.clear-end .end-count{display:flex;align-items:baseline;justify-content:center;gap:.36em;font-size:clamp(27px,9.1vw,41px);line-height:1}
-.clear-end #end-score{font-size:clamp(66px,22vw,96px);font-weight:900;color:#ae5232;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
-#end-clear-note{margin:clamp(13px,2.4dvh,23px) 0 0;font-size:clamp(17px,5.1vw,24px);font-weight:800;letter-spacing:.02em}
-#end-summary{
-  margin:clamp(23px,5.9dvh,54px) 0 clamp(18px,5.1dvh,44px);padding:8px clamp(12px,5.4vw,24px);
-  border:2px dashed #edaf49;border-radius:26px;color:#473b21;
+#end-fund{
+  padding:clamp(16px,9cqw,34px) 10px;border-radius:11px;color:var(--ink);
   background:
-    radial-gradient(circle at 16px 16px,#efdcae 3.7px,transparent 4px),
-    radial-gradient(circle at calc(100% - 16px) 16px,#efdcae 3.7px,transparent 4px),
-    radial-gradient(circle at 16px calc(100% - 16px),#efdcae 3.7px,transparent 4px),
-    radial-gradient(circle at calc(100% - 16px) calc(100% - 16px),#efdcae 3.7px,transparent 4px),#fcf8e9;
+    radial-gradient(circle at 13px 13px,#40282a 3.2px,transparent 3.8px),
+    radial-gradient(circle at calc(100% - 13px) 13px,#40282a 3.2px,transparent 3.8px),
+    radial-gradient(circle at 13px calc(100% - 13px),#40282a 3.2px,transparent 3.8px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#40282a 3.2px,transparent 3.8px),#e9e1c9;
 }
-.end-row{display:grid;grid-template-columns:clamp(43px,15vw,65px) minmax(0,1fr);align-items:center;min-height:clamp(59px,11.6dvh,105px);gap:clamp(9px,4vw,18px);text-align:left;font-size:clamp(14px,4.25vw,20px);line-height:1.18}
-.end-row canvas{width:100%;height:auto}
-.end-row b{color:#ae5232;font-weight:850}
-#end-reward{font-size:1.65em;font-variant-numeric:tabular-nums;-webkit-text-stroke:2px #fffdf4;paint-order:stroke fill}
-.clear-end #next-round{width:72%;min-height:clamp(53px,7.6dvh,68px);border:2px solid #263c2f;border-radius:15px;background:#ffca62;box-shadow:0 5px 0 #263c2f;font-size:clamp(19px,5.5vw,25px);letter-spacing:.055em}
-.clear-end #next-round:focus-visible{outline-color:transparent}
-.clear-end #next-round:active{transform:translateY(3px);box-shadow:0 2px 0 #263c2f}
+#end-fund h3{margin:0 0 clamp(7px,3.3cqw,13px);font-size:clamp(14px,5.35cqw,21px);font-weight:800}
+.end-fund-amount{
+  display:flex;align-items:center;justify-content:center;gap:clamp(5px,2.6cqw,11px);color:#654327;
+  font:900 clamp(24px,12.7cqw,46px)/1 var(--game-font);font-variant-numeric:tabular-nums;
+}
+#end-coin{width:clamp(29px,13cqw,49px);height:auto;flex:none}
+.end-count{
+  display:flex;align-items:baseline;justify-content:center;gap:2.5cqw;
+  margin:clamp(20px,17cqw,57px) 0 clamp(38px,30cqw,98px);
+  font-size:clamp(14px,5.7cqw,24px);font-weight:800;white-space:nowrap;
+}
+#end-score{font:900 clamp(38px,19cqw,74px)/1 var(--game-font);color:#ae5232;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.end-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:clamp(9px,5cqw,19px);padding-bottom:5px}
+.end-yard{position:relative}
+.end-actions .action{
+  width:100%;min-height:clamp(48px,20cqw,70px);padding:6px 3px;white-space:nowrap;
+  border:2px solid #263c2f;border-radius:clamp(12px,4.5cqw,18px);background:#ffca62;
+  box-shadow:0 5px 0 #263c2f;font-size:clamp(14px,6.1cqw,23px);line-height:1.15;
+}
+#yard-button{background:#886bf4;border-color:#40282a;box-shadow:0 5px 0 #40282a;color:#fff}
+#next-round:focus-visible{outline-color:transparent}
+#yard-button:focus-visible{outline-color:#f7efff;outline-offset:-6px}
+.end-actions .action:active{transform:translateY(3px);box-shadow:0 2px 0 #263c2f}
+#yard-button:active{box-shadow:0 2px 0 #40282a}
+#yard-hint{
+  position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;padding:4px 9px 5px;border-radius:999px;
+  background:#40282a;color:#fff;font-size:clamp(12px,4.35cqw,17px);font-weight:800;pointer-events:none;
+}
+#yard-hint::after{
+  content:"";position:absolute;top:calc(100% - 1px);right:26%;width:10px;height:9px;
+  background:inherit;clip-path:polygon(0 0,100% 0,15% 100%);
+}
+@media(prefers-reduced-motion:no-preference){.clear-end .paper{animation:end-sheet-in .27s cubic-bezier(.19,.76,.32,1) both}#yard-hint{animation:end-sheet-in .18s ease-out both}}
+@keyframes end-sheet-in{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 @media(hover:hover) and (pointer:fine) and (min-width:570px) and (min-height:440px){body{place-items:center}#game{width:min(458px,calc((100dvh - 30px)*.56));height:min(920px,calc(100dvh - 30px));border:3px solid var(--soft);border-radius:21px;box-shadow:0 18px 60px var(--shade)}}
 #sheet{padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
-@media(max-width:365px),(max-height:610px){.dock{padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right));padding-bottom:calc(6px + env(safe-area-inset-bottom))}.tools{gap:4px}.paper{padding:10px}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none!important}}
-#loadout,#skill-book{font-size:12px;line-height:1.5}#skill-book{margin:8px 0 12px;padding:7px 10px;border:1px solid var(--edge);border-radius:8px}#book-title{cursor:pointer;font-weight:750}#book-list h3{font-size:14px;margin:10px 0 3px}#book-list p{margin:3px 0}
 #station-record{padding:9px 11px;border:1px solid var(--edge);border-radius:9px;background:var(--sage);font-size:12px;line-height:1.5}#station-record b,#station-record span{display:block}.swatches{display:flex;justify-content:center;gap:5px;margin:3px}.swatches i{width:9px;height:9px;border:1px dashed var(--line);border-radius:50%}.swatches i.found{border:1px solid var(--green);box-shadow:0 0 0 1px var(--paper)}
-.tool,.close,.action{min-height:44px}.close{min-width:44px}.tool:active:enabled{background-color:var(--warm)}.choice{border-left:4px solid var(--skill-ink);box-shadow:0 2px 0 var(--shade)}.choice canvas{padding:4px;border-radius:11px;background:var(--soft)}.choice em{color:var(--muted)}.tool.active{box-shadow:inset 0 -3px 0 var(--shade)}
-#end-card{width:100%;height:auto;margin:3px 0 8px}.close{flex:none;white-space:nowrap;padding-inline:8px}.new-coat{position:relative}.new-coat::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border:1px solid var(--paper);border-radius:50%;background:var(--orange)}.tool.first-bell{border:2px solid var(--orange);background:var(--warm);box-shadow:0 0 0 2px var(--shade)}.first-bell b{color:var(--ink)}
 #trial-panel{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px dashed var(--edge);margin-top:12px;padding-top:8px;color:var(--muted);font-size:12px}
 #album-title{margin:10px 0 5px;font-size:14px}#catalog .breed{min-height:52px}
 #sheet.bag-open .sheet-head{position:sticky;top:0;z-index:1;background:var(--paper);border-bottom:1px solid var(--edge);margin-bottom:5px}
 #wallet{display:flex;align-items:center;gap:5px;transform-origin:left center;color:#624326;white-space:nowrap;font-variant-numeric:tabular-nums}
 #wallet canvas{width:32px;height:32px;filter:drop-shadow(0 1px 1px #fff1cf)}#wallet b{font:900 clamp(27px,7.4vw,34px)/1 var(--game-font);letter-spacing:-.035em;-webkit-text-stroke:3px #fff3d5;paint-order:stroke fill;text-shadow:0 2px 2px #8a714b70}
 #bag-wallet{color:var(--ink);font-size:14px;font-weight:800;margin:0 0 8px}
-#end-patrol{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(100% + 2px);min-height:44px;padding:3px 9px;background:#fff5deef;pointer-events:auto}
-#scoop-tool.low .stock{color:#8e352e;background:#ffdbca}#bag-items .chip{flex:1 1 100%;text-align:left;gap:8px;background:var(--soft);padding:5px 8px}#bag-items .chip span{flex:1}#bag-items .chip small{display:block;color:var(--muted)}#bag-items .chip canvas{width:29px;height:29px}
 #combo-callout{position:absolute;z-index:1;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-4deg);width:max-content;pointer-events:none;font:italic 900 clamp(30px,10.25vw,48px)/1 "Park Combo Black",var(--game-font);font-synthesis:none}
 #combo-callout.fading{opacity:0;transition:opacity .28s ease-out}
 #combo-callout>span{display:block;position:relative;font-size:calc(1em * var(--combo-growth,1));letter-spacing:-.045em;color:var(--paper);-webkit-text-stroke:.09em #62452e;paint-order:stroke fill;text-shadow:0 .075em 0 #62452e;transform-origin:50% 65%}
@@ -119,7 +179,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}butto
 #combo-callout>span::before{left:-.38em;top:.38em}#combo-callout>span::after{right:-.34em;top:.04em}
 #park[data-device=mouse]{cursor:var(--net-cursor),crosshair}#park[data-device=mouse].wind-cursor{cursor:var(--wind-cursor),crosshair}
 #park[data-device=mouse].working{cursor:none}
-@media(hover:hover) and (pointer:fine){#remote:enabled{cursor:var(--remote-cursor),pointer}#detector:enabled{cursor:var(--scan-cursor),pointer}#wind:enabled{cursor:var(--wind-cursor),pointer}}
+@media(hover:hover) and (pointer:fine){#wind:enabled{cursor:var(--wind-cursor),pointer}}
 /* Geist Black Italic. Embedded subset for the combo counter.
 Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font)
 
@@ -224,33 +284,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <progress id="welcome-progress" max="1" value="0" aria-label="加载进度"></progress>
   <img id="welcome-subtitle" width="623" height="156" src="data:image/png;base64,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" alt="一网兜起流浪猫，帮他们暖暖过冬" draggable="false">
 </section>
-<section id="stage"><canvas id="park" aria-label="公园。点探头或停下看你的猫，消耗一张网兜。被挠会扣约一成猫金币。点气球中心的爪印可得网兜或猫金币，草地闪光处也能捞补给。使用旋风机时按住拖扫，松手放飞。">请用支持 Canvas 2D 的浏览器打开。</canvas>
+<section id="stage"><canvas id="park" aria-label="公园。按下方猫卡抓对应品种，其他猫暂存救助车。停步、探头或休息时可以轻点捕捉。">请用支持 Canvas 2D 的浏览器打开。</canvas>
 <header id="park-hud">
 <output id="wallet" aria-label="猫金币"><canvas id="coin-icon" aria-hidden="true"></canvas><b id="coin-total">0</b></output>
-<div class="toolbar"><div class="counter"><small id="stage-label">第 1 关</small><b id="score" aria-label="本关已救 0 / 5 只">0/5</b></div>
+<div class="toolbar"><div class="counter"><small id="stage-label">第 1 关</small><b id="score" aria-label="本关已救 0 / 15 只">0/15</b></div>
 <button class="icon-btn" id="bag" aria-label="查看物资和猫咪图鉴" title="随身包与图鉴"><canvas></canvas></button><button class="icon-btn" id="sound" aria-label="关闭声音"><canvas></canvas></button></div></header>
 <div id="combo-callout" aria-hidden="true" hidden><span>Combo×<b id="combo-count"></b></span></div>
+<div id="aim-hint" role="status" hidden><div class="aim-hint-card"><canvas width="96" height="96" aria-hidden="true"></canvas><span>等猫停下更好抓哦！</span></div></div>
 <div id="pickups" role="status" aria-live="polite" aria-relevant="additions text"></div>
 <div id="van-meter" aria-label="救助车载量"><span class="van-card"><span id="van-label"></span><span class="bar"><i id="van-fill"></i></span></span></div><div id="toast" role="status" hidden></div></section>
-<footer class="dock" id="dock"><button class="tool" id="end-patrol" hidden>收队重试</button>
-<div class="xp-line"><b class="lv" id="lv">Lv.1</b><span id="xp-rule"></span><div class="bar" id="xp-bar" role="progressbar" aria-label="救助员经验"><i id="xp-fill"></i></div><b id="xp-value"></b></div>
-<div class="tools" id="park-tools" role="group" aria-label="已持有道具">
-<div class="tool ammo" id="scoop-tool"><span class="tool-face"><canvas id="scoop-icon" aria-hidden="true"></canvas><span><b>小网兜</b><small id="beat-label"></small></span></span><b class="stock" id="net-stock"></b></div>
-<button class="tool ammo" id="lure" hidden disabled><span class="tool-face"><canvas aria-hidden="true"></canvas><span><b>摇铃</b><small hidden></small></span></span><b class="stock"></b></button>
-<button class="tool ammo" id="remote" hidden disabled><span class="tool-face"><canvas aria-hidden="true"></canvas><span><b>弹开网</b><small></small></span></span><b class="stock"></b></button>
-<button class="tool" id="detector" hidden disabled><span class="tool-face"><canvas aria-hidden="true"></canvas><span><b>探测仪</b><small></small></span></span></button>
-<button class="tool ammo" id="wind" hidden disabled><span class="tool-face"><canvas aria-hidden="true"></canvas><span><b>旋风机</b><small></small></span></span><b class="stock" hidden></b></button></div></footer>
+<footer class="task-dock" id="dock"><div id="task-cards" role="list" aria-label="本轮任务猫猫"></div></footer>
+<div id="field-tools" role="group" aria-label="道具">
+  <button class="field-tool" id="lure" disabled><canvas aria-hidden="true"></canvas><span>引猫铃</span><b class="stock"></b></button>
+  <button class="field-tool" id="wind" disabled><canvas aria-hidden="true"></canvas><span>旋风机</span><b class="stock"></b></button>
+</div>
+<div id="wrong-catch" role="status" hidden><b>抓错啦！</b><small></small></div>
+<canvas id="deliveries" aria-hidden="true"></canvas>
 <div id="sheet" hidden><section class="paper" role="dialog" aria-modal="true" aria-labelledby="sheet-title"><div class="sheet-head"><div><h2 id="sheet-title"></h2><p id="sheet-note"></p></div><button class="close" id="close-sheet" aria-label="关闭随身包" hidden>回公园</button></div>
-<div id="choices" class="choices" hidden></div><div id="bag-panel" hidden><div id="bag-wallet"></div><div id="bag-items"></div><p id="loadout"></p><div id="station-record"></div><details id="skill-book"><summary id="book-title"></summary><div id="book-list"></div></details><h3 id="album-title">已救猫咪</h3><div id="catalog" aria-labelledby="album-title"></div></div>
+<div id="bag-panel" hidden><div id="bag-wallet"></div><div id="bag-items"></div><div id="station-record"></div><h3 id="album-title">已救猫咪</h3><div id="catalog" aria-labelledby="album-title"></div></div>
 <div id="end-panel" hidden>
-  <canvas id="end-card" width="608" height="184" role="img"></canvas>
-  <div class="end-count"><b id="end-score"></b><span>只</span></div>
-  <p id="end-clear-note" hidden></p>
-  <div id="end-summary" hidden>
-    <div class="end-row" id="end-feature"><canvas id="end-cat" width="128" height="128" aria-hidden="true"></canvas><span>本轮遇见 · <b id="end-breed"></b></span></div>
-    <div class="end-row"><canvas id="end-coin" width="128" height="128" aria-hidden="true"></canvas><span>本轮猫金币 <b id="end-reward"></b></span></div>
+  <div id="end-fund">
+    <h3>猫咪小院基金</h3>
+    <div class="end-fund-amount"><canvas id="end-coin" width="128" height="128" aria-hidden="true"></canvas><b id="end-balance"></b></div>
   </div>
-  <p id="end-info"></p><button class="action" id="next-round">进入下一关</button>
+  <div class="end-count"><span>本轮救助了</span> <b id="end-score"></b> <span>只猫猫！</span></div>
+  <div class="end-actions">
+    <div class="end-yard">
+      <button class="action" id="yard-button">去猫咪小院</button>
+      <span id="yard-hint" role="status" hidden>还没建好</span>
+    </div>
+    <button class="action" id="next-round">下一关</button>
+  </div>
 </div>
 <div id="trial-panel" hidden><span>本页试玩记录 · 仅本次</span><button class="close" id="export-trial">导出记录</button></div></section></div>
 <canvas id="end-confetti" aria-hidden="true" hidden></canvas>
@@ -258,9 +322,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 'use strict';
 const CONFIG={
   welcomeMs:2500,
-  stageCats:[5,12,20,30], fieldMin:4, fieldCount:6, hitPadding:6, touchHalo:8.5, missRecovery:.50, scoopRadius:48, stepGain:.05,
+  missions:[
+    {slots:2,cards:[[1,4],[4,4],[6,4],[2,3]]},
+    {slots:3,cards:[[4,4],[0,4],[6,4],[1,4],[2,3],[3,3],[7,3]]},
+    {slots:3,cards:[[1,4],[4,4],[6,4],[0,4],[2,4],[5,4],[8,4],[9,4],[10,4]]}
+  ],
+  fieldMin:6,fieldCount:8,hitPadding:6,touchHalo:8.5,missRecovery:.50,scoopRadius:48,
+  parkingRate:.20,wrongCoins:5,starterTools:1,cardCheckAt:.22,cardSlideAt:.51,cardRetireAt:.86,
+  aimHint:{misses:4,seconds:2.5},
   catSize:{scales:[1.20,1.25,1.35],weights:[1,2,2],variation:[.97,1.03]},
-  netsPerCat:1.2, netRefill:3, lureSeconds:5,
+  lureSeconds:5,
   lawnStarters:3, walkSpeed:[43,66], runSpeed:[133,170], runChance:.16, roamTurnChance:.52, faceTime:[.78,1.13], restRisk:.26, restTime:[2.35,3.35],
   elusive:{breeds:['波斯猫','无毛猫','阿比西尼亚猫','狸花'],pace:1.5,peekScale:.45,peekBounds:[.42,.75]},
   exploreLegs:[1,3], hideNotice:48, hideChance:.62,
@@ -269,22 +340,22 @@ const CONFIG={
   messWalkGap:27, messRestGap:43, catsPerMess:10,
   fright:{distance:52,speed:215,missRadius:43,hideChance:.5,hideSeconds:6},
   catOverlap:.50,
-  balloon:{checkEvery:3.5,chance:.16,shortChance:.55,nets:[2,6],coinChance:.25,coins:[4,9],speed:[39,53],width:36,escapeWidths:3,escapeSpeed:235,coreX:11,coreY:13},
-  peekMin:1.05, peekMax:1.95, catsPerLevel:14, rescueXP:20, cargo:8, expandedCargo:30,
-  ammo:6, remotePeriod:5, remoteRange:190, netRadius:49, netDelay:.32, netMax:5, packMin:3, packMax:5, packPeriod:5.2,
-  glintPeriod:5, glintTime:.47, lootSpots:7, groundWeights:[75,25], detectorCooldown:9, detectorChance:.72,
-  windDrops:{comboStep:5,comboChance:.85,rareChance:.10,comboBonus:.10,rareBonus:.05},
+  balloon:{checkEvery:3.5,chance:.16,coinChance:.45,windChance:.20,coins:[4,9],speed:[39,53],width:36,escapeWidths:3,escapeSpeed:235,coreX:11,coreY:13},
+  peekMin:1.05,peekMax:1.95,
+  glintPeriod:5, glintTime:.47, lootSpots:7, groundWeights:[78,22],
+  windDrops:{comboStep:5,comboChance:.85,rareChance:.10},
   pullRadius:64, feedingWindow:6, lastBeat:.40,
-  handoffDelay:1.15, receiptTime:1.30, comboWindow:5.2, comboBeat:3, gearOfferLevel:3,
+  receiptTime:1.30,comboWindow:5.2,comboBeat:3,
   hitStop:.048, groupStop:.094, recoilTime:.08, shakeRange:7, shakeDecay:3.7,
   hitFeedback:{sparkLife:.20,catFlash:.10,coinDelay:.06,coinPeak:1.25,coinRise:.07,coinSettle:.12},
   captureLift:{peakScale:1.80,tapPeakScale:2,height:23,popTime:.045,portraitScale:.58},
+  catCoins:{common:[12,32],rare:[62,130],variation:.10},
   coinTiers:{
-    0:{name:'常见',coins:1,light:'#ffe4a0',ink:'#604126'},
-    1:{name:'少见',coins:3,light:'#e5f8f4',ink:'#365e64'},
-    3:{name:'珍稀',coins:8,light:'#ebd4ff',ink:'#674478'},
-    4:{name:'史诗',coins:13,light:'#ffd3cd',ink:'#834458'},
-    5:{name:'传说',coins:21,light:'#fff0a0',ink:'#6f4266'}
+    0:{name:'常见',light:'#ffe4a0',ink:'#604126'},
+    1:{name:'少见',light:'#e5f8f4',ink:'#365e64'},
+    3:{name:'珍稀',light:'#ebd4ff',ink:'#674478'},
+    4:{name:'史诗',light:'#ffd3cd',ink:'#834458'},
+    5:{name:'传说',light:'#fff0a0',ink:'#6f4266'}
   }
 };
   const W=420, H=604, TAU=Math.PI*2;
@@ -745,22 +816,21 @@ function parkLife(g,t){
     staticPark(k);k.setTransform(view.dpr,0,0,view.dpr,0,0);paperGrain(k,view.w,view.h);
     surround();
   }
-// 名称顺序同时是图鉴顺序，权重合计为 100。末四种使用彩色轮廓。
-const commonBreedWeight=11;
+// 名称顺序同时是图鉴顺序。末四种使用彩色轮廓。
 const BREEDS=[
-  [0,'狸花',commonBreedWeight,'tabby','#a99274','#695849','#e2c9a2','#e5e3c6'],
-  [1,'橘猫',commonBreedWeight,'tabby','#e5a15d','#ac6437','#ffe1ad','#e8e2c8'],
-  [2,'三花',commonBreedWeight,'calico','#f3e4ca','#bc7444','#fff1d4'],
-  [3,'奶牛猫',commonBreedWeight,'pied','#f1ede1','#35423c','#fff8e5'],
-  [4,'黑猫',17,'black','#2d3532','#202c2a','#2d3532','#f2df84'],
-  [5,'布偶',commonBreedWeight,'ragdoll','#eee3ce','#817568','#fff1db','#dbe8ed'],
-  [6,'暹罗',commonBreedWeight,'point','#dfc59b','#4c4743','#ead6ad','#cbdfea'],
-  [7,'银渐层',8,'tipped','#dce0dd','#879399','#f7f3e7',null,1],
-  [9,'波斯猫',4,'persian','#eaded2','#b2a1a0','#fff0df',null,3],
-  [10,'无毛猫',3,'sphynx','#d6aaa5','#a87878','#e5c2b4',null,4],
-  [11,'阿比西尼亚猫',2,'ticked','#bd8054','#704936','#e2b784','#e6e1c4',5]
-].map(([id,name,weight,kind,base,mark,cream,eyes=null,tier=0])=>({
-  id,name,weight,kind,base,mark,cream,eyes,roundEyes:kind==='black'||kind==='point',
+  [0,'狸花',32,'tabby','#a99274','#695849','#e2c9a2','#e5e3c6'],
+  [1,'橘猫',12,'tabby','#e5a15d','#ac6437','#ffe1ad','#e8e2c8'],
+  [2,'三花',17,'calico','#f3e4ca','#bc7444','#fff1d4'],
+  [3,'奶牛猫',14,'pied','#f1ede1','#35423c','#fff8e5'],
+  [4,'黑猫',20,'black','#2d3532','#202c2a','#2d3532','#f2df84'],
+  [5,'布偶',23,'ragdoll','#eee3ce','#817568','#fff1db','#dbe8ed'],
+  [6,'暹罗',27,'point','#dfc59b','#4c4743','#ead6ad','#cbdfea'],
+  [7,'银渐层',67,'tipped','#dce0dd','#879399','#f7f3e7',null,1],
+  [9,'波斯猫',82,'persian','#eaded2','#b2a1a0','#fff0df',null,3],
+  [10,'无毛猫',100,'sphynx','#d6aaa5','#a87878','#e5c2b4',null,4],
+  [11,'阿比西尼亚猫',123,'ticked','#bd8054','#704936','#e2b784','#e6e1c4',5]
+].map(([id,name,bountyBase,kind,base,mark,cream,eyes=null,tier=0])=>({
+  id,name,bountyBase,kind,base,mark,cream,eyes,roundEyes:kind==='black'||kind==='point',
   tier,longEars:['sphynx','ticked','point'].includes(kind),elusive:CONFIG.elusive.breeds.includes(name)
 }));
 const coatCount=BREEDS.length*3;
@@ -770,16 +840,14 @@ function peekDuration(c,base){
   return clamp(base*CONFIG.elusive.peekScale,...CONFIG.elusive.peekBounds);
 }
 const SUPPLIES=[
-  {id:'nets',name:'小网兜',icon:'scoop',detail:'每挥一次用 1 张，每份补 '+CONFIG.netRefill+' 张。探头、对视或躺下休息时都能抓。'},
-  {id:'bells',name:'引猫铃',icon:'bell',detail:'摇一次，场上所有猫 '+CONFIG.lureSeconds+' 秒内都可捕捉。'},
-  {id:'windCharges',name:'旋风机',icon:'vacuum',detail:'每连中 '+CONFIG.windDrops.comboStep+' 只掉率 '+Math.round(CONFIG.windDrops.comboChance*100)+'%，彩光猫掉率 '+Math.round(CONFIG.windDrops.rareChance*100)+'%（基础）。用 1 台聚猫，按住拖扫，松手放飞。'}
+  {id:'bells',name:'引猫铃',icon:'bell'},
+  {id:'windCharges',name:'旋风机',icon:'vacuum'}
 ];
 function weighted(weights){
   let ticket=Math.random()*weights.reduce((a,b)=>a+b,0);
   for(let i=0;i<weights.length;i++){ticket-=weights[i];if(ticket<0)return i;}
   return weights.length-1;
 }
-const breedWeights=BREEDS.map(b=>b.weight);
 const furTints=new Map();
 function tint(hex,delta){
   const key=hex+':'+delta;
@@ -1315,26 +1383,10 @@ function catCoin(g,x,y,r){
         shape(g,'M9 3 Q26 0 40 5 Q45 6 45 13 L45 37 Q44 44 37 45 L11 46 Q4 45 3 38 L2 14 Q2 6 9 3Z',dark,'#284a39',1.3);
         shape(g,'M7 13 Q6 7 13 7 M34 41 L40 39',null,'#8eaa82',1.2);
       }
-      if(type==='scoop'){
-        place(g,27,18,1.03,scoopArt);
-      }else if(type==='bell'){
+      if(type==='bell'){
         oval(g,24,10,3.4,4,null,'#885c34',2);oval(g,25,35,4,4,'#ba773c',dark,1.5);
         shape(g,'M10 32 Q15 28 15 22 Q15 13 24 12 Q33 12 33 22 Q33 28 38 31 Q30 38 10 34Z','#e8b664',dark,1.8);
         shape(g,'M18 25 Q18 18 22 16 M12 32 Q25 35 36 31',null,'#fff0b3',2);
-      }else if(type==='net'){
-        shape(g,'M7 31 Q11 15 24 12 Q37 15 41 31 Q27 39 7 31Z','#c5d4a7','#263f33',1.6);
-        shape(g,'M10 26 Q24 31 38 26 M15 19 Q24 23 33 19 M24 12 Q15 23 15 33 M24 12 L24 34 M24 12 Q33 23 33 33',null,'#688a72',1.25);
-        shape(g,'M7 31 Q25 39 41 31',null,gold,2.2);oval(g,24,12,3.2,2.3,gold);
-        shape(g,'M11 18 L8 16 M36 18 L40 15 M24 6 L24 3',null,cream,1.2);
-      }else if(type==='detector'){
-        shape(g,'M14 34 L23 20 L28 18 L34 11',null,gold,3.7);oval(g,15,34,9,4,null,cream,2.6,-.28);
-        shape(g,'M22 11 L32 13 L29 24 L19 22Z','#b9d6bb',cream,1.6);shape(g,'M23 18 L25 15 L28 17',null,dark,1.4);
-      }else if(type==='reach'){
-        oval(g,24,24,12,10,null,cream,1.6);shape(g,'M8 23 L14 23 M34 23 L40 23 M24 7 L24 13 M24 35 L24 40',null,gold,2.2);paw(g,24,24,.58,gold);
-      }else if(type==='stride'){
-        shape(g,'M16 13 L27 13 L25 27 L34 30 Q39 33 34 35 L13 35 Q10 32 14 28Z',gold,cream,1.6);shape(g,'M7 20 L13 20 M5 25 L11 25 M18 15 L24 15',null,cream,1.5);
-      }else if(type==='blink'){
-        sparkle(g,25,23,13,gold);sparkle(g,12,13,5,cream);sparkle(g,36,34,4,cream);
       }else{
         shape(g,'M11 20 L20 19 L29 12 Q34 9 39 14 Q42 19 38 24 L28 29 L22 29 L16 34 L12 31 L17 26 L11 26Z','#adcfb5','#273f34',1.6);
         shape(g,'M9 18 L14 18 L15 28 L9 29Z',gold,'#2d4839',1.5);
@@ -1513,25 +1565,21 @@ function catCoin(g,x,y,r){
     const t=len?clamp(((px-ax)*dx+(py-ay)*dy)/len,0,1):0;
     return Math.hypot(px-ax-t*dx,py-ay-t*dy);
   }
-  function fly(c,index,n,batch,flightDuration,origin){
-    if(c.state!=='field'&&c.state!=='held')return;
+  function fly(c,card,index,n,batch,flightDuration,origin,transfer){
     const fraction=n>1?index/(n-1):.5;
-    // Reserve a place on the cushion so the face that peeks out belongs to this arrival.
-    const seat=game.cargo.length+game.cats.filter(cat=>cat.state==='air').length;
-    const front=!!batch&&c.fat,bedRow=front?0:Math.floor(seat/5),column=front?0:(seat*2+2)%5-2;
-    const landingX=BED.x+column*11+(bedRow%2)*3+(n===1?rnd(-1.5,1.5):Math.sin(c.seed)*1.5);
-    const landingY=BED.y+(front?4.5:1.2)-bedRow*4.8-Math.abs(column)*.7+rnd(-1,1);
+    const end=card?cardLanding(card):seatPoint(c.seat);
+    const landingX=end.x,landingY=end.y;
     c.state='air';c.spot=c.target=-1;c.route=[];
     let dx=c.x-origin.x,dy=c.y-12-origin.y;
     if(Math.hypot(dx,dy)<4){dx=-c.face;dy=-.55;}
-    const length=Math.hypot(dx,dy),push=(softFX()?3:10+BREEDS[c.breed].tier*.95);
+    const length=Math.hypot(dx,dy),push=transfer?1:(softFX()?3:10+BREEDS[c.breed].tier*.95);
     const rise=CONFIG.captureLift.height*c.size*(softFX() ? .55 : 1);
     const recoilX=clamp(c.x+dx/length*push,5,W-5),recoilY=clamp(c.y+dy/length*push-rise,8,H-3);
     const duration=flightDuration??(.76+fraction*.19),recoil=Math.min(CONFIG.recoilTime,duration*.24);
     c.flight={start:game.t,liftAt:game.visual,duration,recoil,contactX:c.x,contactY:c.y,sx:recoilX,sy:recoilY,
       cx:lerp(c.x,landingX,.51)+(n>1?(fraction-.5)*133:22),
       cy:Math.min(c.y,landingY)-(batch?100+(index*37%115):113+index*9),
-      ex:landingX,ey:landingY,u:0,progress:0,group:batch,angle:Math.sin(c.seed)*.35};
+      ex:landingX,ey:landingY,u:0,progress:0,group:batch,card,transfer,angle:Math.sin(c.seed)*.35};
     if(batch){
       // Each cat has a visible place at the crest before the arcs converge on the small bed.
       const cols=Math.ceil(Math.sqrt(n*1.65)),rows=Math.ceil(n/cols);
@@ -1551,6 +1599,7 @@ function catCoin(g,x,y,r){
     const f=c.flight,age=game.t-f.start,u=clamp(age/f.duration,0,1);
     f.u=u;f.prevX=c.x;f.prevY=c.y;
     const recoil=f.recoil;
+    if(f.card){const end=cardLanding(f.card);f.ex=end.x;f.ey=end.y;}
     if(age<recoil){
       f.progress=0;
       const push=easeOut(age/recoil);
@@ -1575,72 +1624,20 @@ function catCoin(g,x,y,r){
     }
     if(u>=1){c.x=f.ex;c.y=f.ey;land(c);}
   }
-// 公园时间只在巡逻时推进。已经起飞的猫在车中预留一个位置。
-// 每一行是一种技能。可重复升级的技能用上限标明，专精在拿到对应装备后进入抽选池。
-const skillGroups=[
-  ['网兜','scoop',[
-    ['haste','挥网加速','每级让点空后的收网速度提高 5%。',Infinity],['reach','加长网柄','每级让网口的判定范围半径增加 5%。',Infinity],
-    ['double','双层兜网','一次普通挥网可同时带回两只猫。'],['third','三拍大挥','每第 3 次挥网，半径扩大 35%。'],
-    ['patient','守株待猫','两次出网至少间隔 1 秒，下一网的判定半径扩大 25%。'],['tailpick','尾尖识别','现在可以捞到藏身处单独露出的尾巴。'],
-    ['chase','对视抄网','空地上的猫停下看你时，网口额外放宽 8 格。'],['recover','空挥借力','点空后的收网时间缩短四分之一。']
-  ]],
-  ['身法','stride',[
-    ['stride','轻快脚步','小网兜送猫回车的速度每级提高 5%。',Infinity],['blink','瞬移捕捉','点空时有机会把网闪到附近露出的猫，每级概率 +5 个百分点。',20],
-    ['longBlink','远距闪捕','瞬移能再寻找 60 格外的猫。',1,'blink'],['brisk','起步冲刺','停手 1 秒后再出网，这一网送猫回车的速度提高 30%。'],
-    ['aftercatch','追风猫步','猫落垫后 3 秒内，小网兜送猫回车的速度提高 25%。'],['path','熟门熟路','小网兜在公园主路捞到的猫，回车速度提高 25%。'],
-    ['calm','轻声呼唤','猫从藏身处自然探头时，多停留 0.8 秒。']
-  ]],
-  ['弹开网','net',[
-    ['remote','装备弹开网','手动启停连发，每 '+CONFIG.remotePeriod+' 秒发一枚。'],
-    ['cartridges','加长弹匣','弹药上限和现有弹药各增加 2 枚。',2,'remote'],['wideNet','广角网瓣','弹开网的着地半径扩大 27%。',1,'remote'],
-    ['spare','回收弹簧','每关前两次空投，各退还 1 枚弹药。',1,'remote'],['cluster','结伴过街','开启弹开网时，过街的猫群最多能多带上 2 只同伴。',1,'remote'],
-    ['spring','快开卡扣','弹开网落地所需时间减半。',1,'remote'],['sight','远望准星','弹开网自动瞄准距离增加 65 格。',1,'remote']
-  ]],
-  ['补给','detector',[
-    ['detector','装备探测仪','手动搜索网兜和引猫铃。'],['scanSpeed','快充线圈','探测冷却缩短 2.5 秒。',1,'detector'],
-    ['scanLuck','信号校准','每次探测成功率增加 20 个百分点。',1,'detector'],['echo','双频回声','探测成功后，有 35% 概率多找到一份补给。',1,'detector'],
-    ['shimmer','余辉目镜','补给点每次闪光多停留 0.45 秒。'],['magnet','磁石网沿','小网兜捞取补给的半径增加 35 格。'],
-    ['ledger','物资手册','首次找到每种补给时，额外获得 3 经验。'],['pockets','双袋采集','一次挥网可捞起范围内的两份补给。'],
-    ['cache','补给地图','草地多出两处有独立闪光的补给点。']
-  ]],
-  ['旋风机','vacuum',[
-    ['windCombo','连中补给','每五连的旋风机掉率增加 '+Math.round(CONFIG.windDrops.comboBonus*100)+' 个百分点。'],['nozzle','喇叭吸口','每台旋风机的吸取半径增加 18 格。'],
-    ['longMeal','慢享餐铃','每趟聚餐多持续 2 秒。'],['windRare','稀客回礼','彩光猫的旋风机掉率增加 '+Math.round(CONFIG.windDrops.rareBonus*100)+' 个百分点。'],
-    ['feast','加餐小碗','食盆加餐，猫赶到食盆的用时缩短 35%。'],['lineReturn','成群归来','同次松手送回至少 10 只，额外获得 3 经验。']
-  ]],
-  ['救助站','bag',[
-    ['shelf','加层软垫','每级增加 2 个车位。',3],['airmail','空投航线','补给气球每次出现的机会提高 10 个百分点。'],
-    ['rareNote','稀客手记','每救回一只带彩光的稀有猫，额外获得 2 经验。'],['team','连救心得','累计救助数每到 5 的倍数，额外获得 2 经验。'],
-    ['tip','街坊赞助','每只常见猫额外获得 1 猫金币。'],['rarePay','稀客赏金','每只带彩光的猫额外获得 2 猫金币。'],
-    ['streakPay','三连红包','连续点中第 3 网以及每个三连时，额外获得 2 猫金币。'],['dispatch','返站补弹','每次满车自动接驳时，补 1 枚弹开网。',1,'remote'],
-    ['softTouch','轻手接空投','点偏气球时，它逃开三倍球宽的起步速度降低 25%。']
-  ]]
-];
-const skillDefs=skillGroups.flatMap(([group,icon,rows])=>rows.map(([id,name,detail,max=1,requires=null])=>({id,name,detail,max,requires,group,icon})));
-const skillById=new Map(skillDefs.map(d=>[d.id,d]));
-const game={t:0,visual:0,nextId:1,total:0,best:0,earnedCoins:0,transfers:0,parkDirty:false,modal:'',cats:[],cargo:[],loot:[],cleanups:[],nextCleanup:0,balloon:null,nextBalloon:0,effects:[],fieldGoal:0,
-  level:1,xp:0,choices:[],offer:null,offerHistory:{gear:false},ranks:Object.fromEntries(skillDefs.map(d=>[d.id,0])),finds:SUPPLIES.map(()=>0),bells:0,lureUntil:0,windCharges:0,breeds:BREEDS.map(()=>0),
-  ammo:CONFIG.ammo,autoNet:false,nextNet:0,shot:null,nextPack:0,nextScan:0,wind:null,batch:null,batchId:0,route:-1,fullSince:null,
-  receipt:null,windTried:false,noticeUntil:0,padHit:-9,caughtOnce:false,uiKey:''};
-const scoop={point:{x:162,y:282},casts:0,lastCast:-Infinity,readyAt:0};
-const round={number:1,attempts:0,phase:'ready',outcome:null,nets:0,base:0,coinBase:0,refunds:0,featured:null,biggest:0};
-const stageGoal=()=>CONFIG.stageCats[round.number-1];
+// 公园时间只在巡逻时推进，任务卡与后续品种共用一份猫名单。
+const game={t:0,visual:0,nextId:1,total:0,best:0,earnedCoins:0,parkDirty:false,modal:'',cats:[],cargo:[],loot:[],cleanups:[],nextCleanup:0,balloon:null,nextBalloon:0,effects:[],fieldGoal:0,
+  bells:CONFIG.starterTools,lureUntil:0,windCharges:CONFIG.starterTools,breeds:BREEDS.map(()=>0),
+  wind:null,batch:null,route:-1,receipt:null,windTried:false,noticeUntil:0,padHit:-9,caughtOnce:false,uiKey:''};
+const scoop={readyAt:0};
+const round={number:1,attempts:0,phase:'ready',outcome:null,base:0,coinBase:0,misses:0,hintUntil:0,wrongUntil:0,cards:[]};
+const mission=()=>CONFIG.missions[round.number-1];
+const stageGoal=()=>mission().cards.reduce((sum,[,goal])=>sum+goal,0);
 const remainingCats=()=>game.cats.filter(c=>c.state==='field'||c.state==='sheltered').length;
-const netQuota=()=>Math.ceil(stageGoal()*CONFIG.netsPerCat);
 const lureActive=()=>game.t<game.lureUntil;
 const roundIncome=()=>game.earnedCoins-round.coinBase;
+const signedCoins=n=>n<0?'−'+Math.abs(n):'+'+n;
 const stageScore=()=>game.total-round.base;
 const combo={n:0,until:0,peak:0};
-const briefTypes=[
-  {key:'breed',goal:3,reward:2},
-  {key:'find',goal:2,reward:2},
-  {key:'coins',goal:12,reward:3},
-  {key:'quick',goal:2,reward:3}
-];
-function roundBrief(n){
-  return {...briefTypes[(n-1)%briefTypes.length],progress:0,seen:new Set(),done:false};
-}
-let brief=roundBrief(1);
 function pulseCombo(){
   const callout=$('combo-callout'),lettering=callout.firstElementChild,digits=$('combo-count');
   const extraHits=combo.n-3,build=extraHits/(extraHits+12);
@@ -1668,24 +1665,13 @@ function pulseCombo(){
     {transform:'none'}
   ],{duration:370});
 }
-function advanceBrief(key,value){
-  if(brief.done||brief.key!==key||round.phase==='ready'||round.phase==='over')return;
-  if(key==='breed'){
-    if(brief.seen.has(value))return;brief.seen.add(value);
-  }
-  brief.progress=Math.min(brief.goal,brief.progress+(key==='coins'?value:1));
-  if(brief.progress===brief.goal){
-    brief.done=true;addXP(brief.reward);
-  }
-}
-function preciseCatch(c,pt,mode=c.mode){
+function preciseCatch(c,pt){
   combo.n=game.t<=combo.until?combo.n+1:1;
   combo.until=game.t+CONFIG.comboWindow;combo.peak=Math.max(combo.peak,combo.n);
   if(combo.n>=3)pulseCombo();
   c.windMilestone=combo.n%CONFIG.windDrops.comboStep===0;
-  if(combo.n%CONFIG.comboBeat===0)c.chainXP=1;
   if(combo.n%(2*CONFIG.comboBeat)===0){
-    const nearby=game.cats.filter(other=>other!==c&&other.state==='field'&&other.mode==='hidden'&&!frightened(other)&&!other.wave&&!other.passer)
+    const nearby=game.cats.filter(other=>other!==c&&other.state==='field'&&other.mode==='hidden'&&!frightened(other)&&!other.wave)
       .sort((a,b)=>dist(a,pt)-dist(b,pt));
     let called=0;
     for(const other of nearby){
@@ -1695,13 +1681,12 @@ function preciseCatch(c,pt,mode=c.mode){
     }
     if(called)effect('word',pt.x,pt.y-36,1.0,{text:called+' 只应声探头'});
   }
-  c.quickMark=mode==='face';
 }
 const lodge={masks:BREEDS.map(()=>0),count:0,available:true};
 const stationProjects=[
   {at:3,name:'猫咪歇脚屋',perk:'猫自然探头时多停 0.25 秒'},
   {at:9,name:'补给灯',perk:'补给每次多亮 0.18 秒'},
-  {at:18,name:'街坊募捐篮',perk:'每只稀有猫多得 1 猫金币'}
+  {at:18,name:'街坊募捐篮',perk:'稀有猫赏金最多多得 1 猫金币'}
 ];
 // Saved coat IDs belong to the breed and stay the same when the list changes.
 const coatKey=(breed,variant)=>'park-rescue.coat.'+BREEDS[breed].id+'.'+variant;
@@ -1725,6 +1710,7 @@ const hasProject=i=>lodge.count>=stationProjects[i].at;
 
 // Concurrent tabs add rewards to the same stored balance.
 const wallet={db:null,balance:0,pending:[],busy:false,scheduled:false,available:true};
+const walletAfter=(balance,delta)=>Math.max(0,balance+delta);
 function syncWallet(){
   if(!wallet.db||wallet.busy)return;
   const entries=wallet.pending;
@@ -1736,10 +1722,10 @@ function syncWallet(){
   let opening=0;
   read.onsuccess=()=>{
     opening=Math.max(0,Number(read.result)||0);
-    if(entries.length)store.put(entries.reduce((sum,amount)=>sum+amount,opening),'coins');
+    if(entries.length)store.put(entries.reduce(walletAfter,opening),'coins');
   };
   transaction.oncomplete=()=>{
-    wallet.balance=entries.concat(wallet.pending).reduce((sum,amount)=>sum+amount,opening);wallet.busy=false;wallet.available=true;
+    wallet.balance=entries.concat(wallet.pending).reduce(walletAfter,opening);wallet.busy=false;wallet.available=true;
     updateHUD();
     if(wallet.pending.length)syncWallet();
   };
@@ -1754,13 +1740,13 @@ function openWallet(){
   }catch{wallet.available=false;wallet.pending=[];}
 }
 function creditCoins(amount){
-  wallet.balance+=amount;
+  amount=Math.max(-wallet.balance,amount);wallet.balance+=amount;
   if(wallet.available||wallet.db)wallet.pending.push(amount);
   if(!wallet.scheduled){
     wallet.scheduled=true;
     queueMicrotask(()=>{wallet.scheduled=false;syncWallet();});
   }
-  game.earnedCoins+=amount;advanceBrief('coins',amount);
+  game.earnedCoins+=amount;return amount;
 }
 const feel={stopUntil:0,stopStart:-1,trauma:0,x:0,y:0,pops:[],bursts:[]};
 const softFX=()=>stillMotion.matches;
@@ -1792,20 +1778,24 @@ function stepFeel(dt){
   feel.pops=feel.pops.filter(p=>now-p.start<p.life);
   return clamp(now-feel.stopUntil,0,dt);
 }
+function catBountyRange(breed){
+  const {common,rare,variation}=CONFIG.catCoins;
+  const [min,max]=breed.tier?rare:common;
+  const base=breed.bountyBase,spread=Math.floor(base*variation);
+  return [Math.max(min,base-spread),Math.min(max,base+spread)];
+}
 function rewardCat(c,index,count,batch,origin,fromTap){
-  const tier=BREEDS[c.breed].tier,rate=CONFIG.coinTiers[tier];
+  const breed=BREEDS[c.breed],{tier}=breed;
   const drops=CONFIG.windDrops;
-  if((c.windMilestone&&Math.random()<drops.comboChance+game.ranks.windCombo*drops.comboBonus)||
-     (tier>0&&Math.random()<drops.rareChance+game.ranks.windRare*drops.rareBonus)){
-    if(game.ranks.ledger&&!game.finds[2])addXP(3);
-    game.windCharges++;game.finds[2]++;
-    showPickup(2,1,origin||c,batch?null:c);
+  if((c.windMilestone&&Math.random()<drops.comboChance)||
+     (tier>0&&Math.random()<drops.rareChance)){
+    grantSupply(1,origin||c,batch?null:c);
     tone(745,1115,.16,.042,'sine',.08);
   }
-  const bonus=tier?2*game.ranks.rarePay+Number(hasProject(2)):game.ranks.tip;
-  c.bounty=rate.coins+bonus+(c.chainXP?2*game.ranks.streakPay:0);
-  creditCoins(c.bounty);
-  if(batch)batch.coins+=c.bounty;
+  const [min,max]=catBountyRange(breed);
+  const donation=Number(tier>0&&hasProject(2));
+  const bounty=creditCoins(Math.min(max,randInt(min,max)+donation));
+  if(batch)batch.coins+=bounty;
   const wave=batch&&count>=5,net=!batch&&count>1;
   const side=c.x<77?1:c.x>W-77?-1:Math.sign(c.x-BED.x)||1;
   let x=net?origin.x+(index-(count-1)/2)*27:batch?c.x:c.x+side*(50*c.size+4);
@@ -1817,7 +1807,7 @@ function rewardCat(c,index,count,batch,origin,fromTap){
   }
   const delay=wave ? .22+Math.floor(index/6)*.20+index%6*.012 : (fromTap?CONFIG.hitFeedback.coinDelay:0)+index*.043;
   const margin=fromTap?54:25;
-  feel.pops.push({id:c.id,x:clamp(x,margin,W-margin),y:clamp(y,fromTap?46:33,H-12),tier,amount:c.bounty,
+  feel.pops.push({id:c.id,x:clamp(x,margin,W-margin),y:clamp(y,fromTap?46:33,H-12),tier,amount:bounty,
     anchor:wave?c:null,start:game.visual+delay,life:wave ? .39 : .87,small:!!wave||count>=3,fromTap,seed:c.seed});
 }
 
@@ -1825,7 +1815,7 @@ function rewardCat(c,index,count,batch,origin,fromTap){
 const launchParams=new URLSearchParams(location.search);
 const trial=launchParams.get('playtest')==='1'?
   {start:null,hiddenAt:null,away:0,casts:0,directHits:0,empty:0,sweeps:0,bestSweep:0,
-   firstCatch:null,firstChoice:null,firstWind:null,firstGroup20:null,upgradesAt:[]}:null;
+   firstCatch:null,firstWind:null,firstGroup20:null}:null;
 function trialSeconds(){
   if(trial.start===null)return 0;
   const now=trial.hiddenAt??performance.now();return Math.max(0,Math.round((now-trial.start-trial.away)/100)/10);
@@ -1837,9 +1827,9 @@ function trialVisibility(){
   else if(trial.hiddenAt!==null){trial.away+=performance.now()-trial.hiddenAt;trial.hiddenAt=null;}
 }
 function trialReport(){
-  return {前台试玩秒数:trialSeconds(),首次落垫秒数:trial.firstCatch,首次选技秒数:trial.firstChoice,
+  return {前台试玩秒数:trialSeconds(),首次入卡秒数:trial.firstCatch,
     本次猫金币:game.earnedCoins,首次摇铃秒数:trial.firstWind,首次松手放飞至少20只秒数:trial.firstGroup20,
-    升级时累计救助只数:trial.upgradesAt.slice(),普通挥网次数:trial.casts,直接点中猫次数:trial.directHits,空网次数:trial.empty,
+    普通挥网次数:trial.casts,直接点中猫次数:trial.directHits,空网次数:trial.empty,
     有猫的放飞次数:trial.sweeps,单趟最多只数:trial.bestSweep,已救只数:game.total,当前关卡:round.number,已开始轮数:round.attempts};
 }
 function exportTrial(){
@@ -1850,36 +1840,26 @@ function exportTrial(){
 }
 
 let control=null,previousFrame=null;
-const levelXP=CONFIG.catsPerLevel*CONFIG.rescueXP;
-const capacity=()=>{
-  const extra=2*game.ranks.shelf;
-  return (game.wind||game.batch||game.cargo.length>CONFIG.cargo+extra?CONFIG.expandedCargo:CONFIG.cargo)+extra;
-};
-const ammoLimit=()=>CONFIG.ammo+2*game.ranks.cartridges;
-const netBlast=()=>CONFIG.netRadius*(1+.27*game.ranks.wideNet);
-const suction=()=>CONFIG.pullRadius+18*game.ranks.nozzle;
-const missRecovery=()=>CONFIG.missRecovery*(game.ranks.recover ? .75 : 1)/(1+CONFIG.stepGain*game.ranks.haste);
-function scoopScale(){
-  const r=game.ranks,third=r.third&&(scoop.casts+1)%3===0,patient=r.patient&&game.t-scoop.lastCast>=1;
-  return (1+CONFIG.stepGain*r.reach)*(1+(third ? .35 : 0)+(patient ? .25 : 0));
-}
-function returnSpeed(cat,rested){
-  const r=game.ranks,brisk=r.brisk&&rested,chain=r.aftercatch&&game.t-game.padHit<3,path=r.path&&Math.abs(cat.y-laneY(cat.x))<28;
-  return (1+CONFIG.stepGain*r.stride)*(1+(brisk ? .30 : 0)+(chain ? .25 : 0)+(path ? .25 : 0));
-}
+const capacity=()=>Math.ceil(stageGoal()*CONFIG.parkingRate);
+const vanLoad=()=>game.cargo.length+game.cats.filter(c=>c.state==='air'&&!c.flight.card).length;
+const suction=()=>CONFIG.pullRadius;
+const missRecovery=()=>CONFIG.missRecovery;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-const reserved=()=>game.cats.filter(c=>c.state==='air'||c.state==='held').length;
-const space=()=>Math.max(0,capacity()-reserved());
 const onPatrol=()=>!game.modal&&round.phase==='active';
-function addXP(amount){
-  game.xp+=amount;
-  while(game.xp>=levelXP){
-    game.xp-=levelXP;game.level++;game.choices.push(game.level);
-    if(trial)trial.upgradesAt.push(game.total);
-  }
-}
 function notify(message,sec=1.45){
   $('toast').textContent=message;$('toast').hidden=false;game.noticeUntil=game.visual+sec;
+}
+const aimHint=$('aim-hint');
+function resetAimHint(){
+  round.misses=0;aimHint.hidden=true;
+}
+function missScoop(){
+  if(trial)trial.empty++;
+  combo.n=0;scoop.readyAt=game.t+missRecovery();
+  if(round.number===1&&++round.misses===CONFIG.aimHint.misses){
+    round.hintUntil=game.visual+CONFIG.aimHint.seconds;
+    aimHint.hidden=false;
+  }
 }
 function effect(kind,x,y,duration,extra={}){
   const event={kind,x,y,start:game.t,duration,...extra};
@@ -1905,7 +1885,7 @@ function showPickup(kind,amount,point,caught){
     if(isCoin){pen(k);catCoin(k,32,32,25);}else k.drawImage(supplyIcons[kind],0,0,64,64);
     line.append(art,document.createTextNode(isCoin?'猫金币':SUPPLIES[kind].name),value);tag.node.append(line);
     row={value,total:0};tag.rows.set(kind,row);
-    if(kind===2)tag.node.classList.add('has-wind');
+    if(kind===1)tag.node.classList.add('has-wind');
   }
   row.total+=amount;row.value.textContent=row.total?'+'+row.total:'已满';
   const w=tag.node.offsetWidth,h=tag.node.offsetHeight,left=clamp(x-w/2,8,view.w-w-8);
@@ -1932,40 +1912,29 @@ function showPickup(kind,amount,point,caught){
   }
 }
 function closePatrol(outcome,message){
-  round.phase='closing';round.outcome=outcome;game.balloon=null;game.autoNet=false;game.shot=null;game.lureUntil=0;
-  cancelControl();cancelWind();notify(message,1);
+  round.phase='closing';round.outcome=outcome;game.balloon=null;game.lureUntil=0;
+  resetAimHint();cancelControl();cancelWind();notify(message,1);
 }
 function startPatrol(){
-  if(round.phase!=='ready')return;if(trial&&trial.start===null)trial.start=performance.now();round.attempts++;round.phase='active';scoop.readyAt=game.t;scoop.lastCast=-Infinity;unlockSound();
+  if(round.phase!=='ready')return;if(trial&&trial.start===null)trial.start=performance.now();round.attempts++;round.phase='active';scoop.readyAt=game.t;unlockSound();
 }
 function nextRound(){
   if(round.phase!=='over')return;
-  const next=round.outcome==='clear'?round.number%CONFIG.stageCats.length+1:round.number;
-  dispatchCargo();
+  const next=round.number%CONFIG.missions.length+1;
+  game.cargo.length=0;
   tone(392,523,.15,.027);
-  round.number=next;round.outcome=null;round.base=game.total;round.coinBase=game.earnedCoins;round.refunds=0;round.featured=null;round.biggest=0;
+  round.number=next;round.outcome=null;round.base=game.total;round.coinBase=game.earnedCoins;round.wrongUntil=0;$('wrong-catch').hidden=true;
   game.effects.length=0;feel.pops.length=0;game.receipt=null;$('toast').hidden=true;$('pickups').replaceChildren();lastPickup=null;
-  game.ammo=ammoLimit();game.nextPack=game.nextNet=game.nextScan=game.t;game.autoNet=false;game.shot=null;game.wind=null;
-  brief=roundBrief(round.number);repaintPark();Object.assign(combo,{n:0,until:0,peak:0});
+  game.wind=null;
+  repaintPark();Object.assign(combo,{n:0,until:0,peak:0});
   round.phase='ready';seedStage();closeSheet();startPatrol();updateHUD();
 }
 function checkTransitions(){
-  if(game.modal||control||game.shot||game.batch||game.cats.some(c=>c.state==='air'||c.state==='held'))return;
+  if(game.modal||control||game.batch||game.cats.some(c=>c.state==='air'||c.state==='held'))return;
   if(game.receipt&&game.t-game.receipt.start<CONFIG.receiptTime)return;
-  if(game.choices.length&&game.wind?.phase!=='pulling'){showChoices();return;}
   if(round.phase==='closing'){round.phase='over';openEnd();}
 }
-// 接驳只腾出软垫。救助、报酬和图鉴各自在捕获或落垫时结算。
-function dispatchCargo(){
-  if(!game.cargo.length)return;
-  const full=game.cargo.length>=capacity();
-  game.cargo.length=0;
-  game.fullSince=null;
-  if(!full)return;
-  game.transfers++;
-  if(game.ranks.dispatch)game.ammo=Math.min(ammoLimit(),game.ammo+1);
-}
-function newCat(breed=weighted(breedWeights)){
+function newCat(breed){
   const {scales,weights,variation}=CONFIG.catSize;
   const variant=randInt(0,2),sizeClass=weighted(weights);
   const size=scales[sizeClass]*rnd(...(sizeClass===0?[1,1]:variation));
@@ -1974,16 +1943,20 @@ function newCat(breed=weighted(breedWeights)){
   game.cats.push(c);return c;
 }
 function shelterCat(c){
-  c.state='sheltered';c.wave=c.passer=c.lesson=false;c.lastHide=-1;
+  c.state='sheltered';c.wave=c.lesson=false;c.lastHide=-1;
   plant(c,randInt(0,HIDES.length-1),'hidden',0);
   c.spot=-1;
 }
 function seedStage(){
-  const goal=stageGoal();round.nets=netQuota();game.balloon=null;game.nextBalloon=game.t+CONFIG.balloon.checkEvery;game.cats.length=0;game.fieldGoal=randInt(CONFIG.fieldMin,CONFIG.fieldCount);game.lureUntil=0;
-  for(let i=0;i<goal;i++){
-    const needOrange=i===goal-1&&goal>=20&&!game.cats.some(c=>c.breed===1);
-    shelterCat(newCat(needOrange?1:weighted(breedWeights)));
-  }
+  resetAimHint();
+  game.balloon=null;game.nextBalloon=game.t+CONFIG.balloon.checkEvery;
+  game.cats.length=0;game.fieldGoal=randInt(CONFIG.fieldMin,CONFIG.fieldCount);game.lureUntil=0;
+  round.cards=mission().cards.map(([breed,goal])=>({breed,goal,count:0,pending:0,node:null,doneAt:null}));
+  $('task-cards').replaceChildren();
+  mountTaskCards();
+  const roster=round.cards.flatMap(({breed,goal})=>Array(goal).fill(breed));
+  for(let i=roster.length-1;i>0;i--){const j=randInt(0,i);[roster[i],roster[j]]=[roster[j],roster[i]];}
+  for(const breed of roster)shelterCat(newCat(breed));
   fillField(true);
 }
 function freeHides(c,allowLast=false){
@@ -2026,24 +1999,36 @@ function startOnLawn(c){
   roamLeg(c);
 }
 function fillField(opening=false){
-  const regular=game.cats.filter(c=>c.state==='field'&&!c.wave&&!c.passer);
+  const regular=game.cats.filter(c=>c.state==='field'&&!c.wave);
   const waiting=game.cats.filter(c=>c.state==='sheltered'&&!frightened(c));
-  const street=Math.min(CONFIG.lawnStarters,Math.floor(stageGoal()/2)),limit=Math.min(stageGoal(),game.fieldGoal+street);
-  for(let i=regular.length;i<limit&&waiting.length;i++){
-    const firstBench=opening&&round.number===1&&!game.caughtOnce&&i===0;
-    // Choose the guide from the cats already rolled for this stage.
-    const guide=firstBench?waiting.findIndex(cat=>!BREEDS[cat.breed].elusive):-1;
-    const c=guide>0?waiting.splice(guide,1)[0]:waiting.shift();
-    if(opening&&i>=limit-street){c.state='field';startOnLawn(c);continue;}
-    const free=freeHides(c);if(!free.length)break;
-    c.state='field';c.lesson=guide>=0;
-    const spot=firstBench?0:pick(free);
+  const limit=Math.min(stageGoal(),game.fieldGoal);
+  const needed=[];
+  for(const card of round.cards){
+    if(!card.node||card.count+card.pending>=card.goal||regular.some(c=>c.breed===card.breed))continue;
+    const found=waiting.find(c=>c.breed===card.breed);
+    if(found)needed.push(found);
+  }
+  const guide=opening&&round.number===1&&!game.caughtOnce?needed.find(c=>c.breed===4):null;
+  if(guide)needed.splice(needed.indexOf(guide),1),needed.unshift(guide);
+  const lineup=[...needed,...waiting.filter(c=>!needed.includes(c))];
+  const count=Math.min(lineup.length,Math.max(limit-regular.length,needed.length));
+  for(let i=0;i<count;i++){
+    const c=lineup[i],free=freeHides(c);
+    if(!free.length)break;
+    c.state='field';c.lesson=c===guide;
+    if(opening&&i>=count-CONFIG.lawnStarters&&c!==guide){
+      startOnLawn(c);
+      if(lureActive())holdLuredCat(c);
+      continue;
+    }
+    const spot=c===guide?0:pick(free);
     c.spot=spot;
-    const mode=opening&&!coverBusy(c)?['peek','tail','hidden'][i%3]:'hidden';
+    const mode=opening&&!coverBusy(c)?i<needed.length?'peek':['hidden','tail','peek'][i%3]:'hidden';
     plant(c,spot,mode,c.lesson?3.8:rnd(.5,1.35));
     if(lureActive())holdLuredCat(c);
   }
 }
+
 // Feet stay on paths and open lawn. These ellipses cover scenery rather than prescribing destinations.
 const fountainFootprint=[FOUNTAIN.x,FOUNTAIN.y,57,22];
 const obstacles=[[84,119,53,38],[TENT.x,TENT.y-33,77,48],[350,179,39,28],[43,226,43,30],[394,79,31,27],
@@ -2066,7 +2051,7 @@ const clearFountain=(from,to,pad=0)=>clearEllipse(from,to,fountainFootprint,pad)
 function openLawn(p){return inLawnBounds(p)&&clearOfMess(p,CONFIG.messWalkGap)&&obstacles.every(ellipse=>clearEllipse(p,p,ellipse));}
 function clearScenery(from,to){return inLawnBounds(from)&&inLawnBounds(to)&&obstacles.every(ellipse=>clearEllipse(from,to,ellipse));}
 const clearRoute=(a,b)=>clearScenery(a,b)&&cleanSegment(a,b);
-const freeCat=c=>c.state==='field'&&!c.wave&&!c.passer&&c.spot<0&&c.mode!=='hidden'&&c.mode!=='tail'&&c.mode!=='peek';
+const freeCat=c=>c.state==='field'&&!c.wave&&c.spot<0&&c.mode!=='hidden'&&c.mode!=='tail'&&c.mode!=='peek';
 // Measure the shared area of two body ellipses in coordinates with the vertical axis stretched.
 // Measure against the smaller body so a larger cat cannot cover a smaller one unnoticed.
 function bodyOverlap(r,s,d){
@@ -2279,7 +2264,7 @@ function retreatToCover(c){
   for(const spot of spots){
     const route=routeToHide(c,spot);
     if(!route.length)continue;
-    c.wave=c.passer=false;c.target=spot;c.route=route;
+    c.wave=false;c.target=spot;c.route=route;
     roamLeg(c);
     return true;
   }
@@ -2299,7 +2284,7 @@ function dodge(c){
 }
 function scamper(c){
   const onLawn=openLawn(c),direction=rnd(0,TAU),distance=CONFIG.fright.distance*c.size;
-  c.scared=c.wave=c.passer=false;c.target=-1;c.route=[];c.legsLeft=2;c.continued=false;
+  c.scared=c.wave=false;c.target=-1;c.route=[];c.legsLeft=2;c.continued=false;
   for(const length of [distance,.65*distance,.35*distance]){
     for(let i=0;i<12;i++){
       const a=direction+i*TAU/12,p={x:c.x+length*Math.cos(a),y:c.y+length*Math.sin(a)};
@@ -2320,7 +2305,7 @@ function mouseSafe(p){
   // The parked cats are drawn as a stack spread across the bed.
   if(game.cargo.length&&dist(p,BED)<CONFIG.mouseClearance+38)return false;
   const clear=c=>Math.hypot(p.x-c.x,p.y-clamp(p.y,c.y-15*c.size,c.y))>=CONFIG.mouseClearance*Math.max(1,c.size);
-  return game.cats.every(clear)&&game.cargo.every(clear);
+  return game.cats.every(c=>!inSight(c)&&c.state!=='held'&&c.state!=='air'||clear(c));
 }
 const cleanupVisible=h=>h.kind!=='mouse'||mouseSafe(h);
 const messLimit=n=>Math.min(CONFIG.cleanupLimits.mess,Math.ceil(n/CONFIG.catsPerMess));
@@ -2363,12 +2348,7 @@ function tickCleanups(){
   placeCleanup('mouse');
   if(Math.random()<messChance(remainingCats()))placeCleanup('mess');
 }
-function balloonChance(remaining){
-  if(!remaining)return 0;
-  const cfg=CONFIG.balloon;
-  if(!round.nets)return 1;
-  return Math.min(1,(round.nets<remaining?cfg.shortChance:cfg.chance)+.10*game.ranks.airmail);
-}
+function balloonChance(remaining){return remaining?CONFIG.balloon.chance:0;}
 function tickBalloon(dt){
   const cfg=CONFIG.balloon,left=-view.ox/(view.s||1),right=W-left;
   let b=game.balloon;
@@ -2410,17 +2390,17 @@ function balloonContact(pt){
 function tapBalloon(contact){
   const b=contact.balloon;if(!onPatrol()||game.balloon!==b)return;
   if(!contact.hit){
-    const cfg=CONFIG.balloon,speed=cfg.escapeSpeed*(game.ranks.softTouch ? .75 : 1);
+    const cfg=CONFIG.balloon,speed=cfg.escapeSpeed;
     b.dir=contact.away;b.dash={from:b.x,age:0,speed,duration:2*cfg.width*cfg.escapeWidths/(speed+b.speed)};
     tone(280,475,.12,.026,'sine');return;
   }
   game.balloon=null;game.nextBalloon=game.t+CONFIG.balloon.checkEvery;
-  const cfg=CONFIG.balloon,coins=Math.random()<cfg.coinChance,amount=randInt(...(coins?cfg.coins:cfg.nets));
-  if(coins)creditCoins(amount);else round.nets+=amount;
+  const cfg=CONFIG.balloon,roll=Math.random(),coins=roll<cfg.coinChance;
+  if(coins){const amount=randInt(...cfg.coins);creditCoins(amount);showPickup('coins',amount,contact.point);}
+  else grantSupply(roll<cfg.coinChance+cfg.windChance?1:0,contact.point);
   const soft=softFX();
   feel.trauma=Math.min(1,feel.trauma+(soft ? .24 : .96));
   effect('balloonPop',b.x,b.y-2,.68,{angle:b.phase,soft});
-  showPickup(coins?'coins':0,amount,contact.point);
   snapSound(.83);tone(190,74,.11,.085,'triangle');tone(660,990,.13,.045,'sine');tone(880,1175,.14,.032,'sine',.08);
 }
 function coilCat(c){
@@ -2462,7 +2442,7 @@ function stepParkCat(c){
       c.mode='hidden';c.until=game.t+rnd(...CONFIG.cover.retreatSeconds);startGlance(c);return;
     }
     const base=rnd(CONFIG.peekMin,CONFIG.peekMax)/c.temper;
-    c.mode='peek';c.until=game.t+peekDuration(c,base)+.8*game.ranks.calm+(hasProject(0)? .25:0);
+    c.mode='peek';c.until=game.t+peekDuration(c,base)+(hasProject(0)? .25:0);
   }
   else if(c.mode==='peek')coilCat(c);
   else if(c.mode==='coil'){
@@ -2472,8 +2452,7 @@ function stepParkCat(c){
   else roamLeg(c);
 }
 const inSight=c=>c.state==='field'&&c.mode!=='hidden'&&(c.mode!=='arrive'||game.t>=c.start);
-const canScoop=c=>inSight(c)&&(lureActive()||['peek','face','lick','roll','feed'].includes(c.mode)||(c.mode==='tail'&&game.ranks.tailpick>0));
-const netTarget=c=>inSight(c)&&(lureActive()||['peek','coil','face','cross','arrive','feed'].includes(c.mode));
+const canScoop=c=>inSight(c)&&(lureActive()||['peek','face','lick','roll','feed'].includes(c.mode));
 function fieldPose(mode){
   if(['peek','tail','face','walk','dash','lick','roll'].includes(mode))return mode;
   if(mode==='enter'||mode==='emerge')return 'walk';
@@ -2526,9 +2505,8 @@ function inkDistance(c,pt,scale,padding,withTail){
 }
 function contactFor(c,part){
   let kind='dodge';
-  if(lureActive())kind=part==='body'||(c.mode==='tail'&&game.ranks.tailpick)?'catch':'tail';
-  else if(c.mode==='tail')kind=game.ranks.tailpick?'catch':'tail';
-  else if(canScoop(c))kind=part==='body'?'catch':'tail';
+  if(part==='tail')kind='tail';
+  else if(canScoop(c))kind='catch';
   return {kind,cat:c,mode:c.mode};
 }
 function cleanupAt(pt,padding){
@@ -2555,7 +2533,7 @@ function tapContact(pt,scale,padding){
   for(const c of candidates){
     // A painted tail still counts as a tail even when a larger net reaches that cat's body.
     const exact=inkDistance(c,pt,1,0,true)===0;
-    const pad=padding+(c.mode==='face'?8*game.ranks.chase:0);
+    const pad=padding;
     const d=exact?0:inkDistance(c,pt,scale,pad,true);
     if(d===Infinity)continue;
     const body=c.mode!=='tail'&&(c.mode==='peek'||inkDistance(c,pt,exact?1:scale,exact?0:pad,false)<=d);
@@ -2571,59 +2549,42 @@ function tapContact(pt,scale,padding){
   const nearby=cleanupAt(pt,Math.min(7,padding));
   return nearest||(nearby?{kind:'cleanup',item:nearby}:null);
 }
-function nearbyCats(pt){
-  return game.cats.filter(canScoop).map(c=>({c,d:Math.hypot(c.x-pt.x,c.y-10*c.size-pt.y)})).sort((a,b)=>a.d-b.d);
-}
 function scoopAt(input,hit){
-  if(!onPatrol())return;
-  const pt=input.point,r=CONFIG.scoopRadius*input.scale;
-  const rested=game.t-scoop.lastCast>=1,slots=space();
+  if(!onPatrol()||game.t<scoop.readyAt)return;
+  const pt=input.point;
   if(hit?.kind==='cleanup'){collectCleanup(hit.item);return;}
   if(hit?.cat&&hit.cat.state!=='field')return;
-  if(!round.nets||!slots||game.t<scoop.readyAt)return;
-  const direct=(hit?.catches??[]).filter(({cat})=>cat.state==='field').slice(0,slots);
+  const direct=(hit?.catches??[]).map(({cat})=>cat).filter(c=>c.state==='field');
   if(hit?.kind==='catch'&&!direct.length)return;
-  round.nets--;scoop.point=pt;scoop.casts++;scoop.lastCast=game.t;
   if(trial)trial.casts++;
-  const netScale=Math.min(input.scale,1.75);
-  if(hit?.kind!=='catch')effect('scoop',pt.x,pt.y,.31,{scale:netScale});
-  if(hit&&hit.kind!=='catch'){
-    if(trial)trial.empty++;
-    combo.n=0;scoop.readyAt=game.t+missRecovery();
-    dodge(hit.cat);
+  if(direct.length){
+    const {accepted,rejected}=captureTargets(direct);
+    if(accepted.length){
+      const rim={x:pt.x,y:pt.y,scale:1,face:accepted[0].cat.face};
+      const mark=game.effects.indexOf(input.tapEffect);
+      if(mark>=0)game.effects.splice(mark,1);
+      impact(pt,accepted.length,Math.max(...accepted.map(({cat})=>BREEDS[cat.breed].tier)),false,rim);
+      for(const [i,target] of accepted.entries()){
+        const c=target.cat;preciseCatch(c,pt);
+        const fraction=accepted.length===1?.5:i/(accepted.length-1);
+        launch(c,target.card,i,accepted.length,null,.76+.19*fraction,pt,{rim:i===0?rim:null});
+      }
+      if(trial)trial.directHits+=accepted.length;
+    }
+    if(rejected.length)wrongCatch(rejected);
+    return;
+  }
+  effect('scoop',pt.x,pt.y,.31,{scale:1});
+  if(hit){
+    missScoop();dodge(hit.cat);
     effect('miss',pt.x,pt.y,.38);tone(205,120,.085,.026);
     notify(hit.kind==='tail'?'只碰到尾巴':'扑空！',.95);
     return;
   }
-  const cats=direct.map(({cat})=>cat);
-  let caught=cats[0];
-  const nearby=game.ranks.blink||game.ranks.double?nearbyCats(pt):[];
-  if(trial)trial.directHits+=direct.length;
-  for(const {cat,mode} of direct)preciseCatch(cat,pt,mode);
-  if(!caught&&game.ranks.blink&&nearby[0]?.d<=r+90+60*game.ranks.longBlink&&Math.random()<game.ranks.blink*CONFIG.stepGain){
-    caught=nearby[0].c;effect('blink',pt.x,pt.y,.30);effect('blink',caught.x,caught.y-10,.38);
-    cats.push(caught);
-  }
-  if(caught&&game.ranks.double&&slots>cats.length){
-    const second=nearby.find(a=>!cats.includes(a.c)&&a.d<=r);
-    if(second)cats.push(second.c);
-  }
-  const rim={x:pt.x,y:pt.y,scale:netScale,face:caught?.face??1};
-  if(cats.length){
-    const mark=game.effects.indexOf(input.tapEffect);
-    if(mark>=0)game.effects.splice(mark,1);
-    impact(pt,cats.length,Math.max(...cats.map(c=>BREEDS[c.breed].tier)),false,rim);
-  }
-  cats.forEach((c,i)=>{
-    const fraction=cats.length===1 ? .5 : i/(cats.length-1);
-    launch(c,i,cats.length,null,(.76+.19*fraction)/returnSpeed(c,rested),pt,{rim:i===0?rim:null,direct:i<direct.length});
-  });
-  const loot=game.loot.filter(v=>game.t>=v.ready&&Math.hypot(v.x-pt.x,v.y-3-pt.y)<=r+35*game.ranks.magnet)
-    .sort((a,b)=>dist(a,pt)-dist(b,pt)).slice(0,1+game.ranks.pockets);
-  for(const item of loot){collect(item.kind,pt.x,pt.y,caught);placeLoot(item,game.t+rnd(5.8,9.5));}
-  if(caught||loot.length)return;
-  combo.n=0;if(trial)trial.empty++;
-  scoop.readyAt=game.t+missRecovery();
+  const loot=game.loot.filter(v=>game.t>=v.ready&&Math.hypot(v.x-pt.x,v.y-3-pt.y)<=CONFIG.scoopRadius)
+    .sort((a,b)=>dist(a,pt)-dist(b,pt))[0];
+  if(loot){grantSupply(loot.kind,pt);placeLoot(loot,game.t+rnd(5.8,9.5));return;}
+  missScoop();
   const shy=game.cats.filter(inSight).map(c=>({c,d:Math.hypot(c.x-pt.x,c.y-11*c.size-pt.y)}))
     .filter(v=>v.d<CONFIG.fright.missRadius).sort((a,b)=>a.d-b.d)[0];
   if(shy)dodge(shy.c);
@@ -2636,14 +2597,9 @@ function placeLoot(item,ready){
   item.kind=weighted(CONFIG.groundWeights);item.ready=ready;
 }
 function setupLoot(){for(let i=0;i<CONFIG.lootSpots;i++){const v={phase:(i+rnd(.1,.8))*CONFIG.glintPeriod/CONFIG.lootSpots};placeLoot(v,0);game.loot.push(v);}}
-function collect(kind,x,y,caught){
-  const item=SUPPLIES[kind],xp=1+(game.ranks.ledger&&!game.finds[kind]?3:0);
-  let added=1;
-  if(item.id==='nets'){
-    added=clamp(netQuota()-round.nets,0,CONFIG.netRefill);round.nets+=added;
-  }else game[item.id]++;
-  game.finds[kind]++;addXP(xp);advanceBrief('find',1);
-  showPickup(kind,added,{x,y},caught);tone(630,920,.16,.035);
+function grantSupply(kind,point,caught=null){
+  game[SUPPLIES[kind].id]++;
+  showPickup(kind,1,point,caught);tone(630,920,.16,.035);
 }
 function holdLuredCat(c){
   c.lesson=c.scared=false;c.speed=0;
@@ -2655,20 +2611,10 @@ function ringLure(){
   if(!cats.length){notify('等猫走近再摇铃');return;}
   game.bells--;game.lureUntil=game.t+CONFIG.lureSeconds;bellSound();
   for(const c of cats){
-    if(!c.passer&&!c.wave)holdLuredCat(c);
+    if(!c.wave)holdLuredCat(c);
     effect('called',c.x,c.y-21,.65);
   }
   notify('全场猫咪可捕捉');
-}
-function activateScan(){
-  const point=scoop.point;
-  if(!onPatrol()||!game.ranks.detector||game.t<game.nextScan||!space())return;
-  game.nextScan=game.t+CONFIG.detectorCooldown-2.5*game.ranks.scanSpeed;effect('scan',point.x,point.y-6,.95);tone(410,900,.23,.038);
-  if(Math.random()<CONFIG.detectorChance+.20*game.ranks.scanLuck){
-    collect(weighted(CONFIG.groundWeights),point.x,point.y);
-    if(game.ranks.echo&&Math.random()<.35)collect(weighted(CONFIG.groundWeights),point.x,point.y);
-  }
-  else notify('探测完毕，这片草地下没有新发现');
 }
 function meetingPoint(x,y,spread){
   const gap=CONFIG.messRestGap+spread;
@@ -2683,98 +2629,174 @@ function meetingPoint(x,y,spread){
   }
   return null;
 }
-function spawnPack(){
-  const point=scoop.point;
-  const dir=point.x<W/2?1:-1,x=clamp(point.x+dir*66,60,W-60);
-  const y=clamp(lerp(point.y,laneY(x),.48),110,H-112);
-  const n=randInt(CONFIG.packMin,CONFIG.packMax)+2*game.ranks.cluster;
-  const center=meetingPoint(x,y,31);if(!center)return;
-  const members=game.cats.filter(c=>!frightened(c)&&(c.state==='sheltered'||(c.state==='field'&&!c.wave&&!c.passer)))
-    .sort((a,b)=>Number(a.state!=='sheltered')-Number(b.state!=='sheltered')).slice(0,n);
-  members.forEach((c,i)=>{
-    c.state='field';c.lesson=false;c.spot=c.target=-1;c.route=[];c.passer=true;c.exitX=dir>0?W+45:-45;c.face=dir;c.x=center.x+(i%3-1)*16;c.y=center.y+(Math.floor(i/3)-.5)*17;
-    walk(c,{x:c.exitX,y:clamp(y+rnd(-65,65),70,H-63)},rnd(2.3,3.5),'cross');
+function seatPoint(seat){
+  const row=Math.floor(seat/4),column=seat%4-1.5;
+  return {x:BED.x+column*14+row*4,y:BED.y+3-row*9};
+}
+function cardLanding(card){
+  const rect=card.node.querySelector('.task-portrait').getBoundingClientRect(),park=stage.getBoundingClientRect();
+  return {x:(rect.left+rect.width*.5-park.left-view.ox)/view.s-feel.x,
+    y:(rect.top+rect.height*.70-park.top-view.oy)/view.s-feel.y};
+}
+function paintCardCat(canvas,breed){
+  const g=canvas.getContext('2d'),scale=3;
+  g.setTransform(scale,0,0,scale,canvas.width/2,canvas.height-40);pen(g);
+  const coat=PAINT[breed][1];
+  head(g,coat,breed);
+  for(const side of [-1,1])place(g,side*8.2,9.2,1,k=>{
+    k.scale(1,.72);
+    foot(k,0,0,coat);
   });
 }
-function fireRemote(){
-  const point=scoop.point;
-  const near=game.cats.filter(c=>netTarget(c)&&dist(c,point)<=CONFIG.remoteRange+65*game.ranks.sight);
-  let target=null,best=-Infinity;
-  for(const c of near){const score=near.filter(n=>dist(n,c)<=netBlast()*.9).length*200-dist(c,point);
-    if(score>best){best=score;target=c;}}
-  const ahead=target?.mode==='cross'?target.face*17:0;
-  const x=clamp(target?target.x+ahead:point.x+(point.x<W/2?99:-99),15,W-15),y=clamp(target?target.y-9:point.y-15,45,H-16);
-  game.shot={x,y,start:game.t,due:game.t+CONFIG.netDelay/(1+game.ranks.spring),radius:netBlast(),sx:BED.x,sy:BED.y-6};
-  game.ammo--;game.nextNet=game.t+CONFIG.remotePeriod;if(!game.ammo)game.autoNet=false;tone(300,620,.14,.03);
-}
-function toggleRemote(){
-  if(!onPatrol()||!game.ranks.remote||!game.ammo||!space())return;
-  game.autoNet=!game.autoNet;if(game.autoNet){if(game.t>=game.nextPack){spawnPack();game.nextPack=game.t+CONFIG.packPeriod;}if(game.t>=game.nextNet&&!game.shot)fireRemote();}
-  notify(game.autoNet?'连发已开启 · 再点可停射':game.ammo?'已停射，余弹 '+game.ammo+' 枚':'最后一枚已发射',.95);
-}
-function resolveShot(){
-  const s=game.shot;if(!s||game.t<s.due)return;
-  game.shot=null;const cats=game.cats.filter(c=>netTarget(c)&&Math.hypot(c.x-s.x,c.y-9-s.y)<=s.radius)
-    .sort((a,b)=>dist(a,s)-dist(b,s)).slice(0,Math.min(CONFIG.netMax,space()));
-  cats.forEach((c,i)=>launch(c,i,cats.length,null,null,s));
-  if(cats.length)impact(s,cats.length,Math.max(...cats.map(c=>BREEDS[c.breed].tier)));
-  effect('mesh',s.x,s.y,.44,{radius:s.radius});
-  if(!cats.length&&game.ranks.spare&&round.refunds<2){round.refunds++;game.ammo=Math.min(ammoLimit(),game.ammo+1);notify('回收空网 · 弹药 +1',.85);}
-}
-function launch(c,i,n,batch,duration,origin,tap=null){
-  if(c.state!=='held'&&(c.state!=='field'||!space()))return false;
-  fly(c,i,n,batch,duration,origin);
-  if(tap?.direct){c.flight.direct=true;c.flight.scoop=tap.rim;}
-  rewardCat(c,i,n,batch,origin,!!tap);
-  if(round.phase==='active'&&stageScore()+game.cats.filter(cat=>cat.state==='air').length===stageGoal()){
-    closePatrol('clear','最后一只上车啦！');
+function mountTaskCards(animate=false){
+  const rack=$('task-cards');
+  let slots=mission().slots-rack.childElementCount;
+  for(const card of round.cards){
+    if(!slots)break;
+    if(card.node||card.count>=card.goal)continue;
+    const node=document.createElement('div'),badge=document.createElement('b');
+    const portrait=document.createElement('div'),art=document.createElement('canvas'),name=document.createElement('span');
+    node.className='task-card'+(animate?' incoming':'');node.dataset.breed=card.breed;node.setAttribute('role','listitem');
+    badge.className='task-count';badge.textContent=card.count+'/'+card.goal;
+    portrait.className='task-portrait';art.width=120;art.height=104;art.setAttribute('aria-hidden','true');
+    paintCardCat(art,card.breed);portrait.append(art);
+    name.className='task-name';name.textContent=BREEDS[card.breed].name;
+    node.append(badge,portrait,name);rack.append(node);
+    card.node=node;card.badge=badge;slots--;
   }
+}
+function pulseCard(card,complete=false){
+  const node=card.node,badge=card.badge;
+  badge.textContent=complete?'✓':card.count+'/'+card.goal;
+  if(complete)node.classList.add('done');
+  if(softFX())return;
+  badge.getAnimations().forEach(a=>a.cancel());
+  badge.animate([{scale:'1'},{scale:complete?'1.62':'1.46',offset:.32,background:'#ffda60',color:'#17465d'},
+    {scale:'.96',offset:.72},{scale:'1'}],{duration:360,easing:'cubic-bezier(.2,.75,.3,1)'});
+}
+function advanceTaskCards(){
+  const retired=[];
+  for(const card of round.cards){
+    if(!card.node||card.doneAt===null)continue;
+    const age=game.visual-card.doneAt;
+    if(age>=CONFIG.cardCheckAt&&!card.node.classList.contains('done'))pulseCard(card,true);
+    if(age>=CONFIG.cardSlideAt)card.node.classList.add('leaving');
+    if(age>=CONFIG.cardRetireAt)retired.push(card);
+  }
+  if(!retired.length)return;
+  const neighbors=round.cards.filter(c=>c.node&&!retired.includes(c));
+  const positions=neighbors.map(c=>c.node.getBoundingClientRect().left);
+  for(const card of retired){card.node.remove();card.node=card.badge=null;}
+  mountTaskCards(true);
+  if(!softFX())neighbors.forEach((card,i)=>{
+    const dx=positions[i]-card.node.getBoundingClientRect().left;
+    if(Math.abs(dx)>.5)card.node.animate([{transform:'translateX('+dx+'px)'},{transform:'translateX(0)'}],{duration:320,easing:'ease-out'});
+  });
+  transferCargo();
+  if(stageScore()===stageGoal()&&!round.cards.some(card=>card.node))closePatrol('clear','本关任务猫猫全到齐啦！');
+}
+function activeCard(breed){
+  return round.cards.find(card=>card.breed===breed&&card.node&&card.count+card.pending<card.goal);
+}
+function captureTargets(cats){
+  const pending=new Map(),accepted=[],rejected=[];
+  let seats=capacity()-vanLoad();
+  for(const cat of cats){
+    const card=activeCard(cat.breed),booked=pending.get(card)||0;
+    if(card&&card.count+card.pending+booked<card.goal){
+      pending.set(card,booked+1);accepted.push({cat,card});
+    }else if(seats>0){seats--;accepted.push({cat,card:null});}
+    else rejected.push(cat);
+  }
+  return {accepted,rejected};
+}
+function wrongCatch(cats){
+  const fee=-creditCoins(-cats.length*CONFIG.wrongCoins);
+  const box=$('wrong-catch');
+  box.querySelector('small').textContent=fee?'暂存已满 · −'+fee+' 猫金币':'暂存已满';
+  box.hidden=false;round.wrongUntil=game.visual+1.25;
+  combo.n=0;scoop.readyAt=game.t+missRecovery();
+  if(!softFX()){
+    box.getAnimations().forEach(a=>a.cancel());
+    box.animate([{transform:'scale(.84)'},{transform:'scale(1.14) rotate(-2deg)',offset:.28},{transform:'scale(1)'}],{duration:430,easing:'ease-out'});
+  }
+  feel.trauma=Math.min(1,feel.trauma+.54);snapSound(.56);tone(280,118,.18,.075,'triangle');
+  for(const c of cats){
+    if(c.state==='held'){c.state='field';c.mode='face';c.wave=false;}
+    dodge(c);
+  }
+}
+function transferCargo(){
+  for(const c of game.cargo.slice()){
+    const card=activeCard(c.breed);
+    if(!card)continue;
+    const origin={x:c.x,y:c.y};
+    if(launch(c,card,0,1,null,.90,origin)){
+      effect('called',origin.x,origin.y-16,.55);
+      tone(600,915,.16,.045,'sine');
+    }
+  }
+}
+function launch(c,card,i,n,batch,duration,origin,tap=null){
+  const transfer=c.state==='van';
+  if(!transfer&&c.state!=='field'&&c.state!=='held')return false;
+  if(card){
+    if(!card.node||card.count+card.pending>=card.goal)return false;
+    card.pending++;
+  }else{
+    if(transfer||vanLoad()>=capacity())return false;
+    const seats=new Set(game.cats.filter(cat=>cat.state==='van'||cat.state==='air'&&!cat.flight.card).map(cat=>cat.seat));
+    let seat=0;while(seats.has(seat))seat++;
+    c.seat=seat;
+  }
+  if(transfer)game.cargo.splice(game.cargo.indexOf(c),1);
+  fly(c,card,i,n,batch,duration,origin,transfer);
+  if(round.misses)resetAimHint();
+  if(tap){c.flight.direct=true;c.flight.scoop=tap.rim;}
+  if(!transfer)rewardCat(c,i,n,batch,origin,!!tap);
   return true;
 }
 function land(c){
   if(c.state!=='air')return;
-  if(game.cargo.length>=capacity())dispatchCargo();
-  c.state='onboard';game.cargo.push(c);game.total++;game.breeds[c.breed]++;game.caughtOnce=true;game.padHit=game.t;
-  const xp=CONFIG.rescueXP+(c.chainXP||0)+(game.ranks.rareNote&&c.breed>=7?2:0)+(game.ranks.team&&game.total%5===0?2:0);addXP(xp);
-  registerCoat(c);
-  trialMark('firstCatch');
-  if(!round.featured||(c.breed>=7&&c.breed>round.featured.breed)||(c.fat&&round.featured.breed<7))round.featured=c;
-  advanceBrief('breed',c.breed);if(c.quickMark)advanceBrief('quick',1);
-  effect('landing',c.x,c.y,.35);if(!c.flight.group||c.id%4===0||c.fat)tone(c.fat?155:280,135,.12,.034);
-  if(!c.flight.group)effect('word',c.x,c.y-17,.70,{text:'经验 +'+xp});
-  if(c.flight.group&&game.batch===c.flight.group&&--game.batch.left===0){
-    const bonus=game.ranks.lineReturn&&game.batch.size>=10?3:0;
-    if(bonus)addXP(bonus);
-    const count=game.batch.size;round.biggest=Math.max(round.biggest,count);
-    if(count>=5){
-      game.receipt={start:game.t,count,coins:game.batch.coins,total:game.total};
-      if(count>=20){tone(526,533,.18,.033,'sine',.09);tone(660,672,.25,.03,'sine',.19);}
-    }else notify('这一趟救助 '+count+' 只！',1);
-    if(bonus)effect('word',BED.x-23,BED.y+14,.95,{text:'成群归来　+3 经验'});
+  const {card,group}=c.flight;
+  game.caughtOnce=true;
+  if(card){
+    card.pending--;card.count++;c.state='done';game.total++;game.breeds[c.breed]++;
+    pulseCard(card);
+    if(card.count===card.goal){card.doneAt=game.visual;tone(620,930,.19,.065,'sine');}
+    else tone(526,790,.13,.042,'sine');
+    registerCoat(c);trialMark('firstCatch');
+  }else{
+    c.state='van';game.cargo.push(c);game.padHit=game.t;
+    tone(280,135,.12,.034);effect('landing',c.x,c.y,.35);
+    transferCargo();
+  }
+  if(group&&game.batch===group&&--group.left===0){
+    if(group.size>=5)game.receipt={start:game.t,count:group.size,coins:group.coins};
+    else notify('这一趟接住 '+group.size+' 只！',1);
     game.batch=null;tone(570,810,.2,.045);
   }
-  if(game.cargo.length>=capacity())game.fullSince=game.t;
 }
 const FEEDS=[[[67,346],[152,291],[240,376],[337,282],[192,430]],[[70,287],[149,358],[248,276],[345,353],[283,425]],[[71,374],[154,296],[242,378],[344,297],[120,448]]];
 const FAR_FEEDS=[[[62,344],[128,217],[226,287],[349,409],[242,476]],[[76,300],[144,422],[234,286],[338,207],[349,464]],[[65,359],[139,232],[234,376],[352,436],[97,459]]];
 function activateWind(){
   if(!onPatrol()||game.batch)return;
   if(game.wind){if(game.wind.phase==='ready'){cancelWind();notify('已收起旋风机');}return;}
-  if(!space()||game.windCharges<=0)return;
+  if(game.windCharges<=0||lureActive())return;
   const members=game.cats.filter(c=>!frightened(c)&&(c.state==='field'||c.state==='sheltered'));
-  if(!members.length){notify('猫还躲着，等它们出来再摇铃');return;}
+  if(!members.length){notify('猫还躲着，等它们出来再用旋风机');return;}
   const repeat=game.windTried,routes=repeat?FAR_FEEDS:FEEDS;
   const route=(game.route+randInt(1,2))%routes.length;
   const points=routes[route].slice(0,members.length).map(([x,y])=>meetingPoint(x+rnd(-5,5),y+rnd(-5,5),42));
   if(points.some(p=>!p))return;
   game.windCharges--;
-  dispatchCargo();trialMark('firstWind');game.windTried=true;game.route=route;
-  game.wind={phase:'ready',points,held:[],until:game.t+CONFIG.feedingWindow+1.45+2*game.ranks.longMeal,trail:[]};bellSound();
+  trialMark('firstWind');game.windTried=true;game.route=route;
+  game.wind={phase:'ready',points,held:[],until:game.t+CONFIG.feedingWindow+1.45,trail:[]};bellSound();
   const orange=members.find(c=>c.fat)??members.filter(c=>c.breed===1).sort((a,b)=>b.size-a.size)[0];
   if(orange){const mainCluster=Math.min(2,members.length-1);[members[members.indexOf(orange)],members[mainCluster]]=[members[mainCluster],orange];}
-  members.forEach((c,i)=>{c.fat=c===orange;c.state='field';c.wave=true;c.passer=c.lesson=false;c.spot=c.target=-1;c.route=[];const home=points[i%points.length],rank=Math.floor(i/points.length);
+  members.forEach((c,i)=>{c.fat=c===orange;c.state='field';c.wave=true;c.lesson=false;c.spot=c.target=-1;c.route=[];const home=points[i%points.length],rank=Math.floor(i/points.length);
     c.home={x:home.x+(rank%3-1)*18+rnd(-3,3),y:home.y+(Math.floor(rank/3)-.5)*17+rnd(-2,2)};
-    walk(c,c.home,clamp(dist(c,c.home)/290,.30,1.30)*(1-.35*game.ranks.feast),'arrive');c.start+=i%points.length*.04;
+    walk(c,c.home,clamp(dist(c,c.home)/290,.30,1.30) ,'arrive');c.start+=i%points.length*.04;
   });notify(repeat?'食盆摆远啦，沿爪印把猫接齐':'开饭啦！按住拖过猫群，松手放飞',1.8);
 }
 function cancelWind(){
@@ -2794,11 +2816,10 @@ function sweepWind(from,to){
     while(w.trail.length>2&&w.trail[1].len<w.travel-300)w.trail.shift();
   }
   if(w.warned)return;
-  let slots=space();
   for(const c of game.cats){
-    if(!slots)break;if(!c.wave||!inSight(c))continue;
+    if(!c.wave||!inSight(c))continue;
     if(pointSegmentDistance(c.x,c.y-9,from.x,from.y,to.x,to.y)>suction())continue;
-    c.state='held';c.face=w.dx<0?-1:1;w.held.push(c);slots--;
+    c.state='held';c.face=w.dx<0?-1:1;w.held.push(c);
     if(w.held.length%4===1)tone(320+w.held.length*13,600,.07,.025);
   }
 }
@@ -2827,26 +2848,27 @@ function followNozzle(w,dt){
 }
 function releaseWind(){
   const w=game.wind;if(!w||w.phase!=='pulling')return;
-  const all=w.held,n=all.length;stopHum();game.wind=null;
+  stopHum();game.wind=null;
+  const {accepted,rejected}=captureTargets(w.held);
+  const n=accepted.length;
   if(n){
     if(trial){trial.sweeps++;trial.bestSweep=Math.max(trial.bestSweep,n);if(n>=20)trialMark('firstGroup20');}
-    const b=game.batch={id:++game.batchId,size:n,left:n,coins:0,x:w.point.x,y:w.point.y,start:game.t};
-    const cats=all.slice().sort((a,z)=>Number(!!a.fat)-Number(!!z.fat)||a.x-z.x);
-    const regular=n-(cats[n-1].fat?1:0);
+    const batch=game.batch={size:n,left:n,coins:0,x:w.point.x,y:w.point.y,start:game.t};
+    accepted.sort((a,b)=>Number(!!a.cat.fat)-Number(!!b.cat.fat)||a.cat.x-b.cat.x);
+    const regular=n-(accepted[n-1].cat.fat?1:0);
     const flightTime=i=>regular>1?1.03+.40*i/(regular-1):1.16;
-    impact(w.point,n,Math.max(...cats.map(c=>BREEDS[c.breed].tier)),true);
-    cats.forEach((c,i)=>{
-      const duration=c.fat&&regular?flightTime(regular-1)+CONFIG.lastBeat:flightTime(i);
-      launch(c,i,n,b,duration,w.point);
-    });
-    b.crest={x:cats.reduce((sum,c)=>sum+c.flight.apexX,0)/n,y:cats.reduce((sum,c)=>sum+c.flight.apexY,0)/n};
+    impact(w.point,n,Math.max(...accepted.map(({cat})=>BREEDS[cat.breed].tier)),true);
+    for(const [i,{cat,card}] of accepted.entries()){
+      const duration=cat.fat&&regular?flightTime(regular-1)+CONFIG.lastBeat:flightTime(i);
+      launch(cat,card,i,n,batch,duration,w.point);
+    }
+    batch.crest={x:accepted.reduce((sum,{cat})=>sum+cat.flight.apexX,0)/n,y:accepted.reduce((sum,{cat})=>sum+cat.flight.apexY,0)/n};
   }
+  if(rejected.length)wrongCatch(rejected);
   trimWave();
 }
 function tickField(dt){
-  const lurePause=clamp(game.lureUntil-game.t,0,dt);
   game.t+=dt;
-  if(game.fullSince!==null&&game.t-game.fullSince>=CONFIG.handoffDelay)dispatchCargo();
   if(game.receipt&&game.t-game.receipt.start>=CONFIG.receiptTime)game.receipt=null;
   if(combo.n&&game.t>combo.until)combo.n=0;
   for(const c of game.cats.slice())if(c.state==='air')stepFlight(c);
@@ -2859,8 +2881,7 @@ function tickField(dt){
       else if(c.wave){
         if(c.mode==='arrive'&&game.t>=c.start&&walkPosition(c)>=1)c.mode='feed';
         else if(c.mode==='feed'){c.x=c.home.x+Math.sin(game.t*3.8+c.seed)*4;c.y=c.home.y+Math.sin(game.t*4+c.seed)*2.8;}
-      }else if(c.passer){c.start+=lurePause;if(walkPosition(c)>=1)shelterCat(c);}
-      else stepParkCat(c);
+      }else stepParkCat(c);
       const dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy);c.speed=dt?d/dt:0;
       if(d){
         const pose=fieldPose(c.mode),gait=pose==='walk'?walkGait:runGait;
@@ -2874,11 +2895,9 @@ function tickField(dt){
       if(game.wind.held.length){if(!game.wind.warned){game.wind.warned=true;trimWave();notify('猫群散啦，松手送回已吸到的猫');}}
       else{cancelWind();notify('猫群散开了');}
     }
-    if(game.autoNet&&space()&&!game.wind&&game.t>=game.nextPack){spawnPack();game.nextPack=game.t+CONFIG.packPeriod;}
-    if(game.autoNet&&space()&&!game.wind&&!game.batch&&game.t>=game.nextNet&&!game.shot&&game.ammo)fireRemote();
   }
-  resolveShot();game.cats=game.cats.filter(c=>c.state!=='onboard');
-  if(round.phase==='active'&&!game.wind&&space())fillField();
+  advanceTaskCards();
+  if(round.phase==='active'&&!game.wind)fillField();
   game.effects=game.effects.filter(e=>game.t-e.start<e.duration);checkTransitions();
 }
 const stamp=document.createElement('canvas'),rim=document.createElement('canvas');stamp.width=stamp.height=rim.width=rim.height=144;
@@ -2949,7 +2968,7 @@ function drawGlance(g,c){
   g.restore();
 }
 function drawCat(g,c){
-  const air=c.state==='air',held=c.state==='held';if(c.state==='sheltered'||c.state==='onboard')return;
+  const air=c.state==='air',held=c.state==='held';if(c.state==='sheltered'||c.state==='van'||c.state==='done')return;
   if(!air&&!held){
     if(c.mode==='hidden'){drawGlance(g,c);if(c.until-game.t<.32){g.save();g.translate(c.x,c.y);g.rotate(Math.sin(game.visual*30+c.seed)*.2);
       shape(g,'M-10 0 L-7 -4 M-3 -1 L0 -6 M5 0 L9 -3',null,'#79915b',1.7);g.restore();}return;}
@@ -2964,13 +2983,15 @@ function drawCat(g,c){
     const near=1+(peak-1)*lerp(.76,1,easeOut(pop));
     // Linear depth produces reciprocal apparent size. At the cushion this is exactly one.
     scale=near/(1+(near-1)*f.progress);
+    if(f.card)scale*=lerp(1,.40,f.progress**3);
+    if(f.transfer)scale*=lerp(.63,1,easeOut(clamp(age/.28,0,1)));
     const beats=clamp((age-f.recoil*.45)/Math.min(.43,f.duration*.65),0,1);
     kick=Math.sin(beats*TAU*2)*(1-beats)*(soft ? .38 : 1);
     rot=Math.sin(f.u*Math.PI)*(Math.sign(f.ex-f.sx)*.37+f.angle*.26)*(soft ? .32 : 1);
     const extent=c.size*scale;
     x=clamp(x,(-view.ox/view.s)+27*extent,(view.w-view.ox)/view.s-27*extent);
     y=Math.max(y,-view.oy/view.s+54*extent);
-    if(!f.group&&f.progress<.32){
+    if(!f.group&&!f.transfer&&f.progress<.32){
       g.save();g.globalAlpha=.25*(1-f.progress/.32);
       oval(g,f.contactX,f.contactY+1,(14-4*lift)*c.size,3*c.size,'#536445');g.restore();
     }
@@ -2999,10 +3020,13 @@ function drawCat(g,c){
     }
   }
   if(sink>0){drawCoveredCat(g,c,pose,sink);return;}
-  const landing=air&&c.flight.duration*(1-c.flight.u)<Math.min(.12,c.flight.duration*.24);
+  const landing=air&&!c.flight.card&&c.flight.duration*(1-c.flight.u)<Math.min(.12,c.flight.duration*.24);
   if(landing){const edge=c.flight.ey+2*c.size;
     g.save();g.beginPath();g.rect(x-90*c.size,y-125*c.size,180*c.size,edge-y+125*c.size);g.clip();}
-  showCat(g,c,x,y,scale,pose,c.face,kick,rot);
+  if(air&&c.flight.card){
+    g.save();g.globalAlpha=Math.min(1,(1-c.flight.progress)/.11);
+    showCat(g,c,x,y,scale,pose,c.face,kick,rot);g.restore();
+  }else showCat(g,c,x,y,scale,pose,c.face,kick,rot);
   if(landing)g.restore();
   if(!air&&!held&&c.mode==='face'){
     const top=c.y-37*c.size;
@@ -3030,7 +3054,7 @@ function drawCargo(g){
   g.drawImage(cargoArt,BED.x-60,BED.y-94,120,108);
 }
 function glintStrength(item,t=game.t){
-  if(t<item.ready)return 0;const pulse=((t+item.phase)%CONFIG.glintPeriod)/(CONFIG.glintTime+.45*game.ranks.shimmer+(hasProject(1) ? .18 : 0));
+  if(t<item.ready)return 0;const pulse=((t+item.phase)%CONFIG.glintPeriod)/(CONFIG.glintTime+(hasProject(1) ? .18 : 0));
   return pulse<1?Math.sin(pulse*Math.PI)*.78:0;
 }
 function drawGlints(g){
@@ -3108,7 +3132,7 @@ function drawSuction(g){
     const input=game.wind;if(!input||input.phase!=='pulling')return;
     const {x,y}=input.point;
     g.save();g.translate(x,y);g.rotate(Math.atan2(input.dy,input.dx));nozzleArt(g);g.restore();
-    const text=input.held.length+' 只 · '+(space()?'松手放飞':'满载放飞');
+    const text=input.held.length+' 只 · '+'松手放飞';
     g.save();g.font='bold 12px '+gameFont;g.textAlign='center';g.textBaseline='middle';
     const bw=g.measureText(text).width+15,bx=clamp(x,bw/2+2,W-bw/2-2),by=clamp(y-44,5,H-25);
     g.beginPath();g.roundRect(bx-bw/2,by-9,bw,20,8);g.fillStyle=input.held.length>=20?'#8d5937f2':'#315940ed';g.fill();
@@ -3228,12 +3252,21 @@ function drawEffects(g){
     }
     else if(e.kind==='word'){label(g,e.text,0,-u*22,13,'#304f3a',850);}
     else if(e.kind==='landing'||e.kind==='blink'){for(let i=0;i<5;i++){const a=i*1.25,r=4+u*18;sparkle(g,Math.cos(a)*r,Math.sin(a)*r*.7,2.4,'#fff4c3');}}
-    else if(e.kind==='scan'){oval(g,0,0,10+u*116,9+u*92,null,'#386f65',2.4);oval(g,0,0,8+u*99,7+u*78,null,'#f1ebae',2);}
-    else if(e.kind==='mesh'){const r=e.radius*(.55+.45*Math.min(1,u*3));g.scale(r,r*.88);g.beginPath();g.arc(0,0,1,0,TAU);g.clip();g.fillStyle='#f4d49485';g.fillRect(-1,-1,2,2);
-      for(let i=-2;i<2;i+=.26){line(g,[i-1,-1,i+1,1],'#806e53',.035);line(g,[i+1,-1,i-1,1],'#fff1c6',.044);}oval(g,0,0,.97,.97,null,'#9b7347',.065);}
-    g.restore();}
-  const s=game.shot;if(s){const u=clamp((game.t-s.start)/(s.due-s.start),0,1);g.save();g.setLineDash([4,4]);oval(g,s.x,s.y,s.radius,s.radius*.9,null,'#8b7149',1.5);g.restore();
-    const x=lerp(s.sx,s.x,u),y=lerp(s.sy,s.y,u)-Math.sin(u*Math.PI)*41;oval(g,x,y,7+u*14,5+u*6,'#e8c682','#716b4f',1.8);}
+    g.restore();
+  }
+}
+const deliveryCanvas=$('deliveries'),deliveryInk=deliveryCanvas.getContext('2d');
+function drawDeliveryFlights(){
+  const air=game.cats.filter(c=>c.state==='air');
+  if(!air.length&&deliveryCanvas.hidden)return;
+  if(!air.length){deliveryCanvas.hidden=true;return;}
+  deliveryCanvas.hidden=false;
+  const width=canvas.width,height=canvas.height,d=view.dpr,s=d*view.s;
+  if(deliveryCanvas.width!==width||deliveryCanvas.height!==height){deliveryCanvas.width=width;deliveryCanvas.height=height;}
+  const g=deliveryInk;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,width,height);
+  g.setTransform(s,0,0,s,d*(view.ox+feel.x*view.s),d*(view.oy+feel.y*view.s));pen(g);
+  for(const c of air.sort((a,b)=>a.y-b.y))drawCat(g,c);
 }
 function render(){
   if(game.parkDirty){game.parkDirty=false;repaintPark();}
@@ -3246,110 +3279,37 @@ function render(){
   for(const c of field)if(c.y<FOUNTAIN.y+10)drawCat(ctx,c);
   drawFountain(ctx,game.t);
   for(const c of field)if(c.y>=FOUNTAIN.y+10)drawCat(ctx,c);
-  const airborne=game.cats.filter(c=>c.state==='held'||c.state==='air').sort((a,b)=>a.y-b.y);
+  const airborne=game.cats.filter(c=>c.state==='held').sort((a,b)=>a.y-b.y);
   for(const c of airborne)drawCat(ctx,c);
-  drawBalloon(ctx);drawEffects(ctx);drawImpacts(ctx);drawNozzle(ctx);drawCoinPops(ctx);haulTicket(ctx);
+  drawBalloon(ctx);drawEffects(ctx);drawImpacts(ctx);drawNozzle(ctx);drawCoinPops(ctx);haulTicket(ctx);drawDeliveryFlights();
   if(!game.caughtOnce&&!game.modal&&round.phase!=='closing'){
     const first=game.cats.find(c=>c.lesson&&c.state==='field');if(first){const x=first.x,y=first.y-42*first.size+Math.sin(game.visual*3)*2;
-      panel(ctx,x-35,y-13,70,18,6,'#fff6ddee','#819070',1);label(ctx,'点我上车',x,y-4,12);line(ctx,[x-3,y+6,x,y+9,x+3,y+6],'#798764',1.2);}
+      panel(ctx,x-35,y-13,70,18,6,'#fff6ddee','#819070',1);label(ctx,'点我入卡',x,y-4,12);line(ctx,[x-3,y+6,x,y+9,x+3,y+6],'#798764',1.2);}
   }
 }
 function setText(id,str){const el=$(id),v=String(str);if(el.textContent!==v)el.textContent=v;}
-function skillAvailable(d){
-  return game.ranks[d.id]<d.max&&(!d.requires||game.ranks[d.requires]>0)&&(d.group!=='旋风机'||game.finds[2]>0);
-}
-function drawSkillOffer(level,history=game.offerHistory){
-  const pool=skillDefs.filter(skillAvailable),cards=[];
-  function reserve(ids){
-    const eligible=pool.filter(d=>ids.includes(d.id));
-    if(eligible.length){const card=pick(eligible);cards.push(card);pool.splice(pool.indexOf(card),1);}
-  }
-  if(level>=CONFIG.gearOfferLevel&&!history.gear)reserve(['remote','detector']);
-  while(cards.length<3&&pool.length){
-    const weights=pool.map(d=>['remote','detector'].includes(d.id)?5:1);
-    cards.push(pool.splice(weighted(weights),1)[0]);
-  }
-  for(let i=cards.length-1;i>0;i--){const j=randInt(0,i);[cards[i],cards[j]]=[cards[j],cards[i]];}
-  return {level,cards};
-}
 function openSheet(id,title,note){
   cancelControl();game.modal=id;
   stopEndConfetti();
   $('sheet').classList.toggle('bag-open',id==='bag');
-  $('sheet').classList.toggle('clear-end',id==='end'&&round.outcome==='clear');
+  $('sheet').classList.toggle('clear-end',id==='end');
   setText('sheet-title',title);setText('sheet-note',note);
   $('trial-panel').hidden=!trial||(id!=='end'&&id!=='bag');
-  $('choices').hidden=id!=='choices';$('bag-panel').hidden=id!=='bag';$('end-panel').hidden=id!=='end';
+  $('bag-panel').hidden=id!=='bag';$('end-panel').hidden=id!=='end';
   $('close-sheet').hidden=id!=='bag';$('sheet').hidden=false;
   updateHUD();
 }
 function closeSheet(){
-  stopEndConfetti();game.modal='';$('sheet').hidden=true;updateHUD();
-}
-function showChoices(){
-  const level=game.choices[0];if(!level)return;
-  if(game.offer?.level!==level){
-    game.offer=drawSkillOffer(level);const ids=game.offer.cards.map(d=>d.id);
-    if(ids.some(id=>id==='remote'||id==='detector'))game.offerHistory.gear=true;
-  }
-  const offer=game.offer;
-  const note=game.choices.length>1?'随机三选一 · 还有 '+game.choices.length+' 次升级待选':'随机三选一 · 选择时巡逻暂停';
-  openSheet('choices','救助员升到 Lv.'+level,note);
-  const deck=$('choices');deck.replaceChildren();
-  for(const def of offer.cards){
-    const btn=document.createElement('button'),art=document.createElement('canvas'),copy=document.createElement('span'),tag=document.createElement('em'),name=document.createElement('b'),sub=document.createElement('small');
-    btn.className='choice';btn.dataset.skill=def.id;btn.style.setProperty('--skill-ink',['var(--orange)','var(--green)','var(--grass)','var(--gold)','var(--green)','var(--line)'][skillGroups.findIndex(([group])=>group===def.group)]);art.setAttribute('aria-hidden','true');icon(art,def.icon);
-    tag.textContent=def.group+' · '+(game.ranks[def.id]?'升至 '+(game.ranks[def.id]+1)+' 级':def.id==='remote'||def.id==='detector'?'新装备':'新技能');
-    name.textContent=def.name;sub.textContent=def.detail;copy.append(tag,name,sub);btn.append(art,copy);
-    btn.addEventListener('click',()=>choose(def.id,offer));deck.append(btn);
-  }
-  deck.firstElementChild?.focus({preventScroll:true});
-}
-function choose(id,offer){
-  if(game.modal!=='choices'||!offer||offer!==game.offer||offer.level!==game.choices[0])return;
-  const def=offer.cards.find(d=>d.id===id);if(!def||!skillAvailable(def))return;
-  trialMark('firstChoice');game.offer=null;game.ranks[id]++;game.choices.shift();tone(480,710,.16,.034);
-  if(id==='cartridges')game.ammo=Math.min(ammoLimit(),game.ammo+2);
-  if(id==='cache'){
-    for(let i=0;i<2;i++){
-      const phases=game.loot.map(v=>v.phase).sort((a,b)=>a-b);
-      let start=0,gap=0;phases.forEach((v,j)=>{const delta=(phases[j+1]??phases[0]+CONFIG.glintPeriod)-v;if(delta>gap){gap=delta;start=v;}});
-      const item={phase:(start+gap/2)%CONFIG.glintPeriod};placeLoot(item,game.t);game.loot.push(item);
-    }
-  }
-  if(game.choices.length){showChoices();return;}
-  closeSheet();notify(def.name+' · 已生效');checkTransitions();updateHUD();
-}
-function fillSkillBook(){
-  const owned=skillDefs.filter(d=>game.ranks[d.id]>0);
-  setText('loadout',owned.length?'已学 · '+owned.map(d=>d.name+(game.ranks[d.id]>1?' ×'+game.ranks[d.id]:'')).join('、'):'技能会在升级时获得');
-  setText('book-title','技能手册 · '+owned.length+' / '+skillDefs.length);
-  const list=$('book-list');list.replaceChildren();
-  for(const [group] of skillGroups){
-    const label=document.createElement('h3');label.textContent=group;list.append(label);
-    for(const d of skillDefs.filter(d=>d.group===group)){
-      const row=document.createElement('p'),name=document.createElement('b');name.textContent=d.name+(game.ranks[d.id]?' ✓':'');
-      row.append(name,document.createTextNode('　'+d.detail+(d.requires?' 需先学会'+skillById.get(d.requires).name+'。':group==='旋风机'?' 首次获得旋风机后可抽取。':'')));list.append(row);
-    }
-  }
+  stopEndConfetti();endFund=null;game.modal='';$('sheet').hidden=true;updateHUD();
 }
 function openBag(){
   if(game.modal||round.phase==='closing')return;
-  openSheet('bag','随身包与猫咪图鉴','空网恢复 '+missRecovery().toFixed(2)+' 秒 · 网口 ×'+(1+CONFIG.stepGain*game.ranks.reach).toFixed(2)+' · 送猫速度 ×'+(1+CONFIG.stepGain*game.ranks.stride).toFixed(2)+' · 瞬捕 '+Math.round(game.ranks.blink*CONFIG.stepGain*100)+'%');
-  fillSkillBook();
+  openSheet('bag','随身包与猫咪图鉴','按底部任务猫卡抓猫，等轮到暂存的品种就会自动入卡。');
   const items=$('bag-items');items.replaceChildren();
   for(const item of SUPPLIES){
-    const nets=item.id==='nets',bell=item.id==='bells',count=nets?round.nets:game[item.id];
-    const chip=document.createElement('div'),art=document.createElement('canvas'),copy=document.createElement('span'),detail=document.createElement('small');
+    const chip=document.createElement('div'),art=document.createElement('canvas');
     chip.className='chip';icon(art,item.icon,false);art.setAttribute('aria-hidden','true');
-    copy.textContent=item.name+' ×'+count+(nets?'（本关配发 '+netQuota()+' 张）':'');detail.textContent=item.detail;copy.append(detail);chip.append(art,copy);
-    if(!nets){
-      const use=document.createElement('button');use.className='close';use.textContent=bell?'摇铃':'启动';
-      use.disabled=!count||!!game.wind||!!game.batch||round.phase==='over'||(bell?lureActive():!space());
-      use.addEventListener('click',()=>{closeSheet();startPatrol();if(bell)ringLure();else activateWind();updateHUD();});
-      chip.append(use);
-    }
-    items.append(chip);
+    chip.append(art,document.createTextNode(item.name+' ×'+game[item.id]));items.append(chip);
   }
   fillAlbum();$('bag').classList.remove('new-coat');$('close-sheet').focus({preventScroll:true});
 }
@@ -3357,7 +3317,7 @@ function fillAlbum(){
   const next=stationProjects.find(p=>lodge.count<p.at),book=$('station-record');book.replaceChildren();
   const title=document.createElement('b'),note=document.createElement('span');
   title.textContent='安置花色　'+lodge.count+' / '+coatCount;
-  note.textContent=(next?'下一件设施 · '+next.name+'（'+lodge.count+'/'+next.at+'） · '+next.perk:'三件站内设施已全部建成')+'。'+(lodge.available?'落垫后在此设备留档。':'本次试玩留档。');
+  note.textContent=(next?'下一件设施 · '+next.name+'（'+lodge.count+'/'+next.at+'） · '+next.perk:'三件站内设施已全部建成')+'。'+(lodge.available?'任务归队后在此设备留档。':'本次试玩留档。');
   book.append(title,note);
   const built=stationProjects.filter(p=>lodge.count>=p.at);if(built.length){const owned=document.createElement('span');owned.textContent='已建成 · '+built.map(p=>p.name).join('、');book.append(owned);}
   const cats=$('catalog');cats.replaceChildren();
@@ -3366,40 +3326,28 @@ function fillAlbum(){
     art.width=96;art.height=72;art.setAttribute('aria-hidden','true');const g=art.getContext('2d');pen(g);
     const saved=[0,1,2].find(v=>lodge.masks[i]&(1<<v));
     showCat(g,{breed:i,size:1,variant:saved??1,seed:i,temper:1,gait:0,speed:0,face:1},48,56,1.98,'peek',1);
-    name.textContent=b.name;sub.textContent=Number(b.weight.toFixed(2))+'% · 本次已救 '+game.breeds[i];
-    const rate=CONFIG.coinTiers[b.tier],pay=document.createElement('small');pay.textContent=rate.name+' · '+rate.coins+' 币';const sw=document.createElement('div');sw.className='swatches';let found=0;
+    name.textContent=b.name;sub.textContent='本次已救 '+game.breeds[i]+' 只';
+    const [min,max]=catBountyRange(b),rate=CONFIG.coinTiers[b.tier],pay=document.createElement('small');
+    pay.textContent=rate.name+' · '+min+'–'+max+' 币';
+    const sw=document.createElement('div');sw.className='swatches';let found=0;
     for(let j=0;j<3;j++){const dot=document.createElement('i');if(lodge.masks[i]&(1<<j)){found++;dot.className='found';dot.style.background=PAINT[i][j].base;}sw.append(dot);}
     sw.setAttribute('aria-label','已安置 '+found+' 种花色，共 3 种');card.append(art,name,sub,pay,sw);cats.append(card);});
 }
-function drawPostcard(){
-  const card=$('end-card'),g=card.getContext('2d'),phase=timeOfPark(),pal=[['#f6d89d','#dfebcb'],['#c9e3dc','#f5e0a7'],['#ceacaa','#efc38c']][phase];
-  g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,304,92);pen(g);
-  const sky=g.createLinearGradient(0,0,304,83);sky.addColorStop(0,pal[0]);sky.addColorStop(1,pal[1]);panel(g,0,0,304,92,8,sky);
-  g.save();g.beginPath();g.roundRect(0,0,304,92,8);g.clip();
-  oval(g,243,22,15,15,'#fff0c5');shape(g,'M-4 54 Q21 46 48 52 T116 50 T199 48 Q259 38 309 47 V97 H-4Z','#abbf94');
-  shape(g,'M-3 68 Q78 47 154 63 T307 59 V96 H-3Z','#9db58c');
-  shape(g,'M-5 96 Q83 62 142 69 T306 60 L306 82 Q244 76 195 81 T75 84 L40 95Z','#edd8a8');
-  for(let i=0;i<10;i++)flower(g,13+i*30+(i%3)*3,82+i%3*3,.55,i%3?'#f4d694':'#e5ba8d');
-  if(round.featured){
-    showCat(g,round.featured,65,76,2.28,'idle',1);
-  }else{place(g,65,74,.9,k=>{panel(k,-18,-11,37,12,5,'#d38d62','#956c4f',1.2);oval(k,0,-11,17,4,'#f2d5a6','#a58160',1.2);});}
-  label(g,round.featured?'本关遇见 · '+BREEDS[round.featured.breed].name:'下一班还在公园等你',122,30,14,'#365442',820,'left');
-  label(g,'最长连中 '+combo.peak+' 网',122,49,12,'#455e48',720,'left');
-  label(g,round.biggest?'最大一趟 '+round.biggest+' 只':'已收录 '+lodge.count+' / '+coatCount+' 种花色',122,66,12,'#455e48',720,'left');
-  g.restore();
-  card.setAttribute('aria-label',(round.featured?'本关遇见'+BREEDS[round.featured.breed].name+'，':'')+'最长连中 '+combo.peak+' 网，最大一趟 '+round.biggest+' 只');
+const fundNumber=new Intl.NumberFormat('zh-CN');
+let endFund=null,yardHintUntil=0;
+function updateEndFund(){
+  if(!endFund)return;
+  const progress=softFX()?1:clamp((game.visual-endShownAt-.10)/.92,0,1);
+  const {from,to}=endFund;
+  const amount=progress===1?to:from+Math.trunc((to-from)*easeOut(progress));
+  setText('end-balance',fundNumber.format(amount));
+  if(progress===1||from===to)endFund=null;
 }
-
-function drawEndSummary(){
-  const featured=round.featured,cat=$('end-cat').getContext('2d'),coin=$('end-coin').getContext('2d');
-  $('end-feature').hidden=!featured;
-  if(featured){
-    cat.setTransform(2,0,0,2,0,0);cat.clearRect(0,0,64,64);pen(cat);
-    showCat(cat,{...featured,size:1},32,45,1.26,'portrait',1);
-    setText('end-breed',BREEDS[featured.breed].name);
-  }
-  coin.setTransform(2,0,0,2,0,0);coin.clearRect(0,0,64,64);pen(coin);catCoin(coin,32,31,22);
-  setText('end-reward','+'+roundIncome());
+function showYardHint(){
+  if(game.modal!=='end')return;
+  $('yard-hint').hidden=false;
+  yardHintUntil=game.visual+2.5;
+  tone(430,350,.08,.025);
 }
 
 const endConfetti=$('end-confetti'),endConfettiInk=endConfetti.getContext('2d');
@@ -3451,27 +3399,21 @@ function drawEndConfetti(){
     g.restore();
   }
 }
-function updateEndScore(){
-  const score=stageScore();
-  const progress=round.outcome==='clear'||softFX()?1:clamp((game.visual-endShownAt)/.55,0,1);
-  setText('end-score',Math.round(score*(1-(1-progress)**3)));
-}
 function openEnd(){
-  const score=stageScore(),clear=round.outcome==='clear',final=clear&&round.number===CONFIG.stageCats.length;
-  try{game.best=Math.max(game.best,Number(localStorage.getItem('park-rescue.best'))||0);}catch{}
-  const record=score>game.best;
-  if(record){game.best=score;try{localStorage.setItem('park-rescue.best',String(score));}catch{}}
+  const score=stageScore(),final=round.number===CONFIG.missions.length;
+  try{
+    game.best=Math.max(game.best,Number(localStorage.getItem('park-rescue.best'))||0,score);
+    localStorage.setItem('park-rescue.best',String(game.best));
+  }catch{}
   endShownAt=game.visual;
-  $('end-card').hidden=clear;$('end-info').hidden=clear;
-  $('end-clear-note').hidden=!clear;$('end-summary').hidden=!clear;
-  if(clear){
-    setText('end-clear-note',final?'四关猫猫全上车啦！':'本轮猫猫全上车啦！');drawEndSummary();
-  }else drawPostcard();
-  const reason=clear?'本关的 '+stageGoal()+' 只猫全部落垫':'小网兜用完，主动收队'+' · 还差 '+(stageGoal()-score)+' 只';
-  openSheet('end',final?'四关全部完成！':'第 '+round.number+' 关'+(clear?'通关':'收队'),reason);updateEndScore();
-  if(clear)startEndConfetti();
-  if(clear||record){tone(523,523,.15,.036);tone(659,659,.16,.033,'sine',.12);tone(784,784,.30,.035,'sine',.24);}
-  setText('next-round',final?'从第一关再玩':clear?'继续':'重试第 '+round.number+' 关');$('next-round').focus({preventScroll:true});
+  endFund={from:Math.max(0,wallet.balance-roundIncome()),to:wallet.balance};
+  updateEndFund();
+  $('yard-hint').hidden=true;yardHintUntil=0;
+  setText('end-score',score);
+  openSheet('end',final?'三关全部完成！':'第 '+round.number+' 关通关','本关 '+stageGoal()+' 只任务猫已归队');
+  startEndConfetti();
+  tone(523,523,.15,.036);tone(659,659,.16,.033,'sine',.12);tone(784,784,.30,.035,'sine',.24);
+  setText('next-round',final?'从第一关再玩':'下一关');$('next-round').focus({preventScroll:true});
 }
 let displayedCoins=null;
 function updateCoinCounter(){
@@ -3489,56 +3431,33 @@ function updateCoinCounter(){
     {duration:softFX()?160:320});
 }
 function updateHUD(){
-  const f=space(),cap=capacity();
-  const netWait=Math.max(0,Math.ceil(game.nextNet-game.t)),scanWait=Math.max(0,Math.ceil(game.nextScan-game.t));
-  const lureWait=Math.max(0,Math.ceil(game.lureUntil-game.t));
+  const load=vanLoad(),cap=capacity(),lureWait=Math.max(0,Math.ceil(game.lureUntil-game.t));
   const comboFading=combo.n>=3&&combo.until-game.t<=.28;
-  const key=[round.number,round.phase,round.nets,game.bells,lureWait,game.windCharges,game.modal,game.level,game.xp,game.total,game.cargo.length,f,cap,game.autoNet,game.ammo,netWait,scanWait,game.wind?.phase,game.wind?.held.length,!!game.shot,!!game.batch,Object.values(game.ranks).join(','),wallet.balance,wallet.available,game.earnedCoins,game.t<scoop.readyAt,combo.n,comboFading,game.windTried].join('|');
+  const key=[round.number,round.phase,game.bells,lureWait,game.windCharges,game.modal,game.total,load,game.wind?.phase,!!game.batch,
+    wallet.balance,wallet.available,game.earnedCoins,combo.n,comboFading].join('|');
   if(key===game.uiKey)return;game.uiKey=key;
   const callout=$('combo-callout');
   callout.hidden=combo.n<3||!!game.modal||round.phase==='over';
   callout.classList.toggle('fading',comboFading);
-  setText('net-stock','×'+round.nets);updateNetCursor();
-  $('scoop-tool').classList.toggle('low',round.nets<=2);
-  $('scoop-tool').setAttribute('aria-label','小网兜剩余 '+round.nets+' 张，本关配发 '+netQuota()+' 张');
   canvas.classList.toggle('wind-cursor',!!game.wind);
-  setText('lv','Lv.'+game.level);setText('xp-value',game.xp+' / '+levelXP);
-  $('xp-fill').style.width=game.xp/levelXP*100+'%';$('xp-bar').setAttribute('aria-valuenow',game.xp);$('xp-bar').setAttribute('aria-valuemax',levelXP);
   setText('stage-label','第 '+round.number+' 关');setText('score',stageScore()+'/'+stageGoal());
-  $('score').setAttribute('aria-label','本关已救 '+stageScore()+' / '+stageGoal()+' 只');
+  $('score').setAttribute('aria-label','本关已归队 '+stageScore()+' / '+stageGoal()+' 只');
   updateCoinCounter();
-  if(game.modal==='bag')setText('bag-wallet','猫金币 '+wallet.balance.toLocaleString('zh-CN')+' 枚 · 本关收入 +'+roundIncome()+(wallet.available?'':' · 本页记账'));
-  if(game.modal==='end'&&round.outcome!=='clear')setText('end-info','本关猫金币 +'+roundIncome()+' · 重试保留金币和技能');
+  if(game.modal==='bag')setText('bag-wallet','猫金币 '+wallet.balance.toLocaleString('zh-CN')+' 枚 · 本关收入 '+signedCoins(roundIncome())+(wallet.available?'':' · 本页记账'));
   $('bag').disabled=!!game.modal;
-  const inTransit=reserved();
-  $('end-patrol').hidden=round.nets!==0||!onPatrol()||!!inTransit||!!game.wind||!!game.batch||!!game.shot;
-  const load=game.cargo.length;
-  setText('van-label',inTransit?'在途 '+inTransit+' · 车上 '+load:load>=cap?'满车 · 自动接驳':'本车 '+load+' / '+cap);
+  setText('van-label','暂存 '+load+' / '+cap);
   $('van-fill').style.width=Math.min(1,load/cap)*100+'%';$('van-meter').classList.toggle('full',load>=cap);
-  setText('beat-label',!round.nets?'已用完':game.t<scoop.readyAt?'收网中':combo.n>=2?'连中 ×'+combo.n:'轻点捕捉');
-  const lure=$('lure'),lureTimer=lure.querySelector('small'),lureStock=lure.querySelector('.stock');
-  lure.hidden=!game.bells&&!lureWait;
-  lure.disabled=lure.hidden||!!lureWait||!onPatrol()||!!game.wind||!!game.batch;
+  const lure=$('lure'),wind=$('wind'),canPlay=!game.modal&&(round.phase==='ready'||round.phase==='active');
+  lure.disabled=!canPlay||!game.bells||!!lureWait||!!game.wind||!!game.batch;
   lure.classList.toggle('active',!!lureWait);
-  lure.querySelector('.tool-face b').textContent=lureWait?'引猫中':'摇铃';
-  lureTimer.hidden=!lureWait;lureTimer.textContent=lureWait+' 秒';
-  lureStock.hidden=!game.bells;lureStock.textContent='×'+game.bells;
-  lure.setAttribute('aria-label',lureWait?'全场猫咪可捕捉，剩余 '+lureWait+' 秒':'使用引猫铃，剩余 '+game.bells+' 个');
-  for(const id of ['remote','detector','wind']){
-    const b=$(id),owns=id==='wind'?(game.windCharges>0||!!game.wind):!!game.ranks[id];
-    b.hidden=!owns;
-    if(!owns){b.disabled=true;continue;}
-    let status='';
-    if(id==='remote')status=!game.ammo?'下关补给':game.autoNet?'停射 '+netWait+'s':netWait?'待发 '+netWait+'s':'开启连发';
-    if(id==='detector')status=scanWait?scanWait+'s 后可用':'点击勘探';
-    if(id==='wind')status=game.wind?(game.wind.phase==='pulling'?'松手放飞':'按住拖扫'):'摇铃聚猫';
-    b.querySelector('small').textContent=status;
-    b.disabled=!onPatrol()||!f||(id==='remote'&&!game.ammo)||(id==='detector'&&scanWait>0)||(id==='wind'&&!!game.batch);
-    b.classList.toggle('first-bell',id==='wind'&&!game.windTried&&!b.disabled);
-    b.classList.toggle('active',id==='remote'?game.autoNet:id==='wind'?!!game.wind:false);
-    if(id==='remote'){const badge=b.querySelector('.stock');badge.textContent='×'+game.ammo;b.setAttribute('aria-pressed',String(game.autoNet));}
-    if(id==='wind'){const badge=b.querySelector('.stock');badge.hidden=false;badge.textContent='×'+game.windCharges;b.setAttribute('aria-label','旋风机，剩余 '+game.windCharges+' 台，'+status);}
-  }
+  lure.querySelector('span').textContent=lureWait?lureWait+' 秒':'引猫铃';
+  lure.querySelector('.stock').textContent=game.bells;
+  lure.setAttribute('aria-label',lureWait?'引猫中，剩余 '+lureWait+' 秒':'使用引猫铃，剩余 '+game.bells+' 个');
+  wind.disabled=!canPlay||!!game.batch||!!lureWait||(!game.wind&&!game.windCharges);
+  wind.classList.toggle('active',!!game.wind);
+  wind.querySelector('span').textContent=game.wind?(game.wind.phase==='pulling'?'松手放飞':'拖扫聚猫'):'旋风机';
+  wind.querySelector('.stock').textContent=game.windCharges;
+  wind.setAttribute('aria-label','旋风机，剩余 '+game.windCharges+' 台');
 }
 function locateVan(playHeight){
   const button=$('van-meter'),width=clamp(117*view.s,99,125);
@@ -3546,35 +3465,15 @@ function locateVan(playHeight){
   button.style.left='clamp('+width/2+'px, '+(view.ox+324*view.s)+'px, calc(100% - '+width/2+'px))';
   button.style.top='clamp(22px, '+(view.oy+576*view.s)+'px, calc(100% - '+(view.h-playHeight+22)+'px))';
 }
-const netCursor=document.createElement('canvas');
-let cursorStock=-1;
-function updateNetCursor(){
-  if(canvas.dataset.device!=='mouse'||cursorStock===round.nets)return;
-  cursorStock=round.nets;
-  const g=netCursor.getContext('2d'),stock='×'+cursorStock;
-  g.font='800 11px '+gameFont;
-  const badgeWidth=Math.ceil(g.measureText(stock).width)+8;
-  netCursor.width=27+badgeWidth;netCursor.height=44;pen(g);
-  g.save();g.translate(22,15);g.scale(.87,.87);scoopArt(g);g.restore();
-  const low=cursorStock<=2;
-  panel(g,26,27,badgeWidth,15,6,low?'#ffdcbd':'#ffda89','#4c543d',1);
-  label(g,stock,26+badgeWidth/2,34.5,11,low?'#8b382b':'#3f4938',800);
-  document.documentElement.style.setProperty('--net-cursor','url("'+netCursor.toDataURL()+'") 22 14');
-}
 function setupCursors(){
-  const tile=document.createElement('canvas'),sprite=document.createElement('canvas');
-  sprite.width=sprite.height=32;const g=sprite.getContext('2d');
-  for(const [name,tool,x,y] of [['wind','vacuum',23,13],['remote','net',16,15],['scan','detector',10,23]]){
-    g.clearRect(0,0,32,32);
-    if(tool==='vacuum'){g.save();g.translate(21,13);g.rotate(-.35);g.scale(.89,.89);pen(g);nozzleArt(g);g.restore();}
-    else{icon(tile,tool,false);g.drawImage(tile,0,0,32,32);}
-    document.documentElement.style.setProperty('--'+name+'-cursor','url("'+sprite.toDataURL()+'") '+x+' '+y);
-  }
+  const sprite=document.createElement('canvas');sprite.width=sprite.height=38;const g=sprite.getContext('2d');
+  g.save();g.translate(22,15);g.scale(.87,.87);pen(g);scoopArt(g);g.restore();
+  document.documentElement.style.setProperty('--net-cursor','url("'+sprite.toDataURL()+'") 22 14');
+  g.clearRect(0,0,38,38);g.save();g.translate(21,13);g.rotate(-.35);g.scale(.89,.89);pen(g);nozzleArt(g);g.restore();
+  document.documentElement.style.setProperty('--wind-cursor','url("'+sprite.toDataURL()+'") 23 13');
   canvas.dataset.device=matchMedia('(hover:hover) and (pointer:fine)').matches?'mouse':'touch';
 }
-function pointerDevice(e){
-  if(canvas.dataset.device!==e.pointerType){canvas.dataset.device=e.pointerType;updateNetCursor();}
-}
+function pointerDevice(e){canvas.dataset.device=e.pointerType;}
 function cancelControl(){
   const old=control;control=null;canvas.classList.remove('working');
   if(game.wind?.phase==='pulling'){
@@ -3599,13 +3498,12 @@ function beginPointer(e){
   if(round.phase==='ready')startPatrol();
   const pt=pointerPoint(e);
   if(!onPatrol())return;
-  const armed=game.wind?.phase==='ready',scale=scoopScale();
+  const armed=game.wind?.phase==='ready',scale=1;
   const padding=e.pointerType==='touch'?clamp(CONFIG.touchHalo/view.s,CONFIG.hitPadding,16):CONFIG.hitPadding;
   const sky=balloonContact(pt);
   const contact=!sky&&(!armed||cleanupAt(pt,padding))?tapContact(pt,scale,padding):null;
   const mode=sky?'balloon':contact?.kind==='cleanup'?'pickup':armed?'wind':'scoop';
-  if(mode==='wind'&&!space())return;
-  if(mode==='scoop'&&(!round.nets||game.t<scoop.readyAt||!space()))return;
+  if(mode==='scoop'&&game.t<scoop.readyAt)return;
   const press={id:e.pointerId,mode,start:pt,point:pt,moved:false,pressed:performance.now(),scale,padding,contact,sky};
   control=press;canvas.setPointerCapture(e.pointerId);
   if(mode==='wind')beginWindDrag(pt);
@@ -3614,7 +3512,7 @@ function beginPointer(e){
 function moveSample(pt){
   const input=control;if(!input)return;
   if(dist(input.start,pt)*view.s>14)input.moved=true;
-  if((input.mode==='pickup'||input.mode==='balloon')&&input.moved&&game.wind?.phase==='ready'&&space()){
+  if((input.mode==='pickup'||input.mode==='balloon')&&input.moved&&game.wind?.phase==='ready'){
     input.mode='wind';beginWindDrag(input.start);sweepWind(input.start,pt);
   }else if(input.mode==='wind')sweepWind(input.point,pt);
   input.point=pt;
@@ -3641,13 +3539,11 @@ function finishPointer(e){
 canvas.addEventListener('pointerover',pointerDevice);canvas.addEventListener('pointerdown',beginPointer);canvas.addEventListener('pointermove',movePointer);canvas.addEventListener('pointerup',finishPointer);
 for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{if(control?.id===e.pointerId)cancelControl();});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-$('remote').addEventListener('click',()=>{toggleRemote();updateHUD();});
-$('detector').addEventListener('click',()=>{activateScan();updateHUD();});
-$('lure').addEventListener('click',()=>{ringLure();updateHUD();});
-$('wind').addEventListener('click',()=>{activateWind();updateHUD();});
+$('lure').addEventListener('click',()=>{startPatrol();ringLure();updateHUD();});
+$('wind').addEventListener('click',()=>{startPatrol();activateWind();updateHUD();});
 $('bag').addEventListener('click',()=>{unlockSound();tone(370,465,.08,.020);openBag();});$('close-sheet').addEventListener('click',()=>{tone(430,350,.08,.018);closeSheet();checkTransitions();});
-$('end-patrol').addEventListener('click',()=>{if(onPatrol()&&!round.nets&&!reserved()&&!game.wind&&!game.batch&&!game.shot){closePatrol('nets','巡逻收队');checkTransitions();}});
 $('next-round').addEventListener('click',nextRound);
+$('yard-button').addEventListener('click',showYardHint);
 $('export-trial').addEventListener('click',exportTrial);
 document.addEventListener('visibilitychange',trialVisibility);
 window.addEventListener('blur',cancelControl);
@@ -3659,7 +3555,12 @@ function frame(ms){
     const worldDt=stepFeel(dt);
     if(!game.modal&&round.phase!=='over'&&worldDt>0)tickField(worldDt);
     if(!$('toast').hidden&&game.visual>=game.noticeUntil)$('toast').hidden=true;
-    if(game.modal==='end'){updateEndScore();drawEndConfetti();}
+    if(!aimHint.hidden&&game.visual>=round.hintUntil)aimHint.hidden=true;
+    if(!$('wrong-catch').hidden&&game.visual>=round.wrongUntil)$('wrong-catch').hidden=true;
+    if(game.modal==='end'){
+      updateEndFund();drawEndConfetti();
+      if(yardHintUntil&&game.visual>=yardHintUntil){$('yard-hint').hidden=true;yardHintUntil=0;}
+    }
     if(!game.modal){updateHUD();render();}
   }
   requestAnimationFrame(frame);
@@ -3679,19 +3580,21 @@ function loadWelcome(ms){
   frame(ms);
 }
 const favicon=document.createElement('canvas');icon(favicon,'logo');$('favicon').href=favicon.toDataURL();
-icon($('bag').firstElementChild,'bag');icon($('scoop-icon'),'scoop',false);
-for(const [id,type] of [['remote','net'],['detector','detector'],['wind','vacuum'],['lure','bell']])icon($(id).querySelector('canvas'),type,false);
+icon($('bag').firstElementChild,'bag');
+for(const [id,type] of [['wind','vacuum'],['lure','bell']])icon($(id).querySelector('canvas'),type,false);
 window.addEventListener('storage',e=>{
   if(!e.key||!e.key.startsWith('park-rescue.coat.')||e.newValue!=='1')return;
   const prev=lodge.count;loadCoats();if(stationProjects.some(p=>prev<p.at&&p.at<=lodge.count))repaintPark();
   if(game.modal==='bag')fillAlbum();
 });
-setText('xp-rule','经验 · 约'+CONFIG.catsPerLevel+'只升一级');
 document.fonts.load('italic 900 40px "Park Combo Black"','Combo×0123456789');
 loadCoats();paintSound();setupCursors();
 const coinIcon=$('coin-icon');
 coinIcon.width=coinIcon.height=88;
 catCoin(coinIcon.getContext('2d'),44,41,40);
+catCoin($('end-coin').getContext('2d'),64,61,52);
+const mascot=aimHint.querySelector('canvas').getContext('2d');
+pen(mascot);place(mascot,48,55,2.15,g=>head(g,PAINT[4][1],4));
 window.addEventListener('focus',syncWallet);
 openWallet();
 seedStage();setupLoot();
