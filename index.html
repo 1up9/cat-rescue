@@ -336,7 +336,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   "5":{"eyeX":0.68,"eyeY":-3.34,"eyeGap":1.26,"eyeSize":1.18,"squintWidth":1.62,"pupilSize":1.01,"mouthX":1.76,"mouthY":-4.11,"mouthSize":1.02},
   "6":{"eyeX":2.23,"eyeY":-2.52,"eyeGap":1.15,"eyeSize":1.17,"squintWidth":1.81,"pupilSize":1.02,"mouthX":2.92,"mouthY":-2.38,"mouthSize":1},
   "7":{"eyeX":2.46,"eyeY":-1.98,"eyeGap":1.16,"eyeSize":1.12,"squintWidth":1.79,"pupilSize":1,"mouthX":3.83,"mouthY":-1.98,"mouthSize":1},
-  "9":{"eyeX":0.99,"eyeY":0.04,"eyeGap":1.18,"eyeSize":1.08,"squintWidth":1.73,"pupilSize":1,"mouthX":1.31,"mouthY":0.97,"mouthSize":0.94},
+  "9":{"eyeX":-0.51,"eyeY":-1.95,"eyeGap":1.18,"eyeSize":1.08,"squintWidth":1.73,"pupilSize":1,"mouthX":-0.15,"mouthY":-1.27,"mouthSize":0.94},
   "10":{"eyeX":0.38,"eyeY":-0.21,"eyeGap":1.16,"eyeSize":1.22,"squintWidth":1.95,"pupilSize":1.1,"mouthX":0.95,"mouthY":-0.58,"mouthSize":1},
   "11":{"eyeX":0.98,"eyeY":-0.75,"eyeGap":1.06,"eyeSize":1.12,"squintWidth":1.71,"pupilSize":1.06,"mouthX":2.07,"mouthY":-0.84,"mouthSize":1.09}
 }</script>
@@ -345,7 +345,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   "1":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":2.32,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
   "2":{"eyeX":-0.04,"eyeY":-0.44,"eyeGap":1,"eyeSize":1.12,"squintWidth":2.24,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
   "3":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.98,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
-  "4":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.74,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "4":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1.1,"squintWidth":1.74,"pupilSize":1.4,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "5":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.72,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "6":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.74,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "7":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":2.34,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "9":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":2.24,"pupilSize":1,"mouthX":-0.16,"mouthY":0.68,"mouthSize":1.13},
+  "10":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.37,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "11":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":0.78,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1}
+}</script>
+<script type="application/json" id="front-walk-face-defaults">{
+  "0":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.35,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "1":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":2.32,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "2":{"eyeX":-0.04,"eyeY":-0.44,"eyeGap":1,"eyeSize":1.12,"squintWidth":2.24,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "3":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.98,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
+  "4":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1.1,"squintWidth":1.74,"pupilSize":1.4,"mouthX":0,"mouthY":0,"mouthSize":1},
   "5":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.72,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
   "6":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":1.74,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
   "7":{"eyeX":0,"eyeY":0,"eyeGap":1,"eyeSize":1,"squintWidth":2.34,"pupilSize":1,"mouthX":0,"mouthY":0,"mouthSize":1},
@@ -365,7 +378,7 @@ const CONFIG={
   fieldMin:6,fieldCount:8,hitPadding:6,touchHalo:8.5,missRecovery:.50,scoopRadius:48,
   parkingRate:.20,wrongCoins:5,starterTools:1,cardCheckAt:.22,cardSlideAt:.51,cardRetireAt:.86,
   aimHint:{misses:4,seconds:2.5},
-  catSizes:[1.3,1.4],
+  catSizes:[1.3,1.4],frontSeatScale:1.2,
   lureSeconds:5,
   lawnStarters:3, walkSpeed:[43,66], runSpeed:[133,170], runChance:.16, roamTurnChance:.52, faceTime:[.78,1.13], restRisk:.26, restTime:[2.35,3.35],
   elusive:{breeds:['波斯猫','无毛猫','阿比西尼亚猫','狸花'],pace:1.5,peekScale:.45,peekBounds:[.42,.75]},
@@ -1390,7 +1403,8 @@ const plainFace={
 };
 const faceSettings={
   side:JSON.parse($('side-face-defaults').textContent),
-  front:JSON.parse($('front-face-defaults').textContent)
+  front:JSON.parse($('front-face-defaults').textContent),
+  'front-walk':JSON.parse($('front-walk-face-defaults').textContent)
 };
 const piedEyeInk='#34150d';
 function activityFeatures(g,p,side,blink,look){
@@ -1400,6 +1414,7 @@ function activityFeatures(g,p,side,blink,look){
   const dark=p.kind==='pied'?piedEyeInk:p.iris==='#84cefc'||p.kind==='point'?'#27232e':black?'#1d1c1a':'#502919';
   const tune=side?faceSettings.side[p.id]:plainFace;
   const closed=Number(blink);
+  const lidWidth=side?tune.squintWidth:faceSettings.front[p.id].squintWidth;
   const mouthX=middle+.25+tune.mouthX,mouthY=y+(persian?.85:2.65)+tune.mouthY;
   for(const s of [-1,1]){
     const ex=middle+tune.eyeX+s*spacing*tune.eyeGap,ey=y+tune.eyeY-(side?s*.73:0);
@@ -1412,7 +1427,7 @@ function activityFeatures(g,p,side,blink,look){
     if(closed>0){
       g.save();g.globalAlpha*=closed;
       g.beginPath();g.moveTo(ex-r*.77,ey+.18);g.quadraticCurveTo(ex,ey-1.12,ex+r*.77,ey+.18);
-      g.strokeStyle=p.kind==='pied'?piedEyeInk:black?'#d3ae36':p.ink;g.lineWidth=tune.squintWidth;g.stroke();g.restore();
+      g.strokeStyle=p.kind==='pied'?piedEyeInk:black?'#d3ae36':p.ink;g.lineWidth=lidWidth;g.stroke();g.restore();
     }
   }
   if(black&&!side){
@@ -1438,17 +1453,31 @@ function activityHead(g,p,breed,blink=false,look=0,twitch=false,side=false){
     g.save();g.translate(0,-6.95);drawSlimProfile(g,p,profile);
     activityFeatures(g,p,true,blink,look);g.restore();return;
   }
+  paintActivityHead(g,p,side,twitch);
+  activityFeatures(g,p,side,blink,look);
+}
+function paintActivityHead(g,p,side,twitch){
   const edge=activityEdge(p,side,twitch),fill=side?edge+' Q-13 4 -12 -1.6 Q-11.7 -4 -10.9 -6.7Z':edge;
   const paint=p.kind==='black'?p.base:p.kind==='tipped'?(side?coatWash(g,-11,-5,5,4,p.base,p.cream):p.cream):coatWash(g,-2,-10,1,8,p.base,coatMix(p.base,p.cream,p.kind==='sphynx'||p.kind==='ticked'?.54:.21));
   shape(g,fill,paint);
   g.save();g.clip(paths.get(fill));facePattern(g,p,side);activityEarColour(g,p,side,twitch);g.restore();
-  shape(g,edge,null,p.ink,side?1.5:1.43);activityFeatures(g,p,side,blink,look);
+  shape(g,edge,null,p.ink,side?1.5:1.43);
+}
+function relaxedHead(g,c,p,blink,look=0,twitch=false,earPhase=1){
+  if(slimSideProfiles[p.kind]){
+    place(g,0,9.4,1.25,k=>FrontPoseArt.portrait(k,c.breed,blink,earPhase,p.ink));
+  }else if(p.id===0||p.kind==='black'){
+    paintActivityHead(g,p,false,twitch);
+    FrontPoseArt.relaxedFeatures(g,c.breed,blink,p.kind==='black'?'#d3ae36':p.ink);
+  }else activityHead(g,p,c.breed,blink,look,twitch);
 }
 
 
 // The outside edge stays open at the tail root, matching the two existing tail paths.
 const restingFlank=new Path2D('M-15.44 -4.84 C-13.8 -8.8 -8.9 -9.65 -3.5 -8.99 C1.3 -8.4 5.3 -9.1 9.7 -7.7 C13.2 -6.6 14.5 -3.4 13.85 .1 C13 5.7 8 8.2 2.4 8.9 C-3.4 9.7 -10.7 9.2 -13.1 6.1 Q-14.6 4.6 -13.85 2.6');
 const standingFlank=new Path2D('M-15.38 -3.52 C-12.9 -7.5 -8.85 -8.67 -3.95 -8.75 C.5 -8.76 5.9 -9.2 10 -8.15 C13.5 -7.2 15.1 -3.1 14.1 .9 C13.1 5.9 9 8.3 2.9 8.85 C-3.4 9.6 -10.9 9.2 -14.7 7 C-17.65 5.36 -18.35 1.52 -17.12 -.62');
+const restingSlimFlank=new Path2D('M-15.44 -4.84 C-13.25 -8.56 -8.75 -8.85 -3.4 -8.15 C1.58 -7.54 6.45 -8.14 9.5 -6.25 C12.6 -4.32 13.7 -.62 12.8 2.25 C11.58 6.19 7.25 8.25 1.75 8.72 C-4.53 9.27 -10.92 8.34 -13.08 5.8 Q-14.48 4.23 -13.85 2.6');
+const standingSlimFlank=new Path2D('M-15.38 -3.52 C-12.95 -7.3 -8.47 -8.25 -3.88 -8.05 C.55 -7.84 5.47 -8.42 9.35 -7.21 C12.65 -6.16 14.03 -3.1 13.09 .63 C12.12 4.64 8.8 7.77 2.95 8.52 C-3.08 9.29 -10.8 8.86 -14.67 6.54 C-17.52 4.73 -18.19 1.32 -17.12 -.62');
 const standingFringe=new Path2D('M-15.38 -3.52 C-12.2 -7.85 -6.8 -9.9 -.9 -9.18 C5 -9.2 9.7 -9.15 13.3 -6.9 Q16.3 -4.5 15.8 -.9 Q15.8 2.9 17 4.6 Q15 4.3 13.8 3.6 Q14.5 7.4 17 8.8 Q13.1 10.4 9.3 7.4 Q8.7 9.8 10.5 10.6 Q5.1 10.6 1.6 8.7 Q-3.3 11.3 -8.4 9.5 Q-12.9 11.35 -17.95 9.3 Q-15.65 8.75 -14.75 6.1 Q-19.5 8.05 -20.26 6.5 Q-17.9 4.22 -17.12 -.62');
 const restingFringe=new Path2D('M-15.44 -4.84 C-12.9 -9.95 -5.7 -10.2 .2 -9.12 C5.1 -9.4 11 -8.75 14.05 -5.75 Q16.25 -2.2 15.2 .05 Q15 3.9 16.3 6 Q14.4 6.2 12.6 4.8 Q12.7 7.9 14.8 9.4 Q10.5 10.2 7.1 8.3 Q6.5 9.6 7.9 10.6 Q2.4 11 -1.2 9.15 Q-7.5 11 -11 8.8 Q-14 10.35 -17 8.4 Q-14.4 7 -13.85 2.6');
 function flankPattern(g,p){
@@ -1486,9 +1515,9 @@ function activityFoot(g,x,y,p,lift=0,pad=false){
 }
 
 
-function furBody(g,p,x,y,rx,ry,angle,tailPose,sway,withTail=true){
+function furBody(g,p,x,y,rx,ry,angle,tailPose,sway,withTail=true,flankOverride){
   g.save();g.translate(x,y);g.rotate(angle);g.scale(rx/13.85,ry/8.55);
-  const raised=tailPose==='raised',flank=p.fluffy?(raised?standingFringe:restingFringe):(raised?standingFlank:restingFlank);
+  const raised=tailPose==='raised',flank=flankOverride??(p.fluffy?(raised?standingFringe:restingFringe):(raised?standingFlank:restingFlank));
   const body=new Path2D(flank);
   const tip=new Path2D();
   if(withTail&&raised){
@@ -1570,7 +1599,7 @@ function catEye(g,p,x,y,rx,ry,blink,look){
   if(blink){
     g.save();g.translate(x,y);
     g.beginPath();g.moveTo(-rx*.8,.32);g.quadraticCurveTo(0,-1.15,rx*.8,.32);
-    g.strokeStyle=p.kind==='black'?p.eyes:ink;g.lineWidth=1.02;g.stroke();
+    g.strokeStyle=p.kind==='black'?p.eyes:ink;g.lineWidth=faceSettings.front[p.id].squintWidth;g.stroke();
     g.restore();
   }else if(!p.eyes){
     oval(g,x,y,rx*.57,ry*.85,ink);
@@ -1668,16 +1697,6 @@ function catCoin(g,x,y,r){
     g.strokeStyle=p.ink;g.lineWidth=p.fluffy?8.7:6.5;g.stroke(d);g.strokeStyle=p.kind==='pied'||p.kind==='ragdoll'||p.kind==='point'?p.tail:p.base;g.lineWidth=p.fluffy?6.2:4;g.stroke(d);
     g.beginPath();g.moveTo(-6+arch,-16);g.quadraticCurveTo(2+arch,-23,tip,-26+sway);g.strokeStyle=p.tail;g.lineWidth=p.fluffy?6.1:4;g.stroke();
     if(p.kind==='tabby')shape(g,'M-8 -8 L-8.4 -10 M-5.5 -17 L-4.4 -19',null,p.mark,3.9);
-    g.restore();
-  }
-  function foot(g,x,y,p,lift=0,pad=false){
-    g.save();g.translate(x,y);g.rotate(lift);
-    if(p.kind==='black')oval(g,0,0,3.85,4.3,p.base,p.ink,.83);
-    else dome(g,0,0,3.85,4.3,p.cream,p.ink);
-    if(pad){
-      oval(g,0,1,1.85,1.45,'#dc9e8e');oval(g,-1.75,-1.05,.68,.8,'#dc9e8e');
-      oval(g,0,-1.7,.74,.83,'#dc9e8e');oval(g,1.65,-1.1,.66,.76,'#dc9e8e');
-    }else shape(g,'M-1.55 1.95 Q-1.85 2.55 -1.5 3.15 M.8 1.95 Q.5 2.6 .85 3.2',null,p.shade,.65);
     g.restore();
   }
   function hangingLeg(g,p,x,y,length,angle,far){
@@ -1826,13 +1845,22 @@ function catCoin(g,x,y,r){
     const footX=x+Math.sign(x)*(.35+.09*dir*reach+.52*bend);
     const width=far?2.42:3.04,thigh=width+(dir<0?1.26:.96);
     rootY=Math.min(rootY,soleY-5.0);
-    const joint=new Path2D();joint.moveTo(x-thigh,rootY);
-    joint.bezierCurveTo(x-thigh-.24,lerp(rootY,soleY,.37),footX-width+.34,soleY-4.66,footX-width+.17,soleY-3.28);
+    // Front-view hind legs can peek beyond the torso when the body rocks.
+    const hipRadius=far&&dir>0?Math.min(4.25,(soleY-rootY-3.33)*.74):0;
+    const hipY=rootY+hipRadius;
+    const joint=new Path2D();joint.moveTo(x-thigh,hipY);
+    joint.bezierCurveTo(x-thigh-(hipRadius?0:.24),Math.max(hipY,lerp(rootY,soleY,.37)),footX-width+.34,soleY-4.66,footX-width+.17,soleY-3.28);
     joint.bezierCurveTo(footX-width-.34,soleY-2.86,footX-width-.57,soleY-2.1,footX-width-.37,soleY-1.46);
     joint.bezierCurveTo(footX-width-.02,soleY-.38,footX-1.58,soleY,footX,soleY);
     joint.bezierCurveTo(footX+2,soleY,footX+width+.53,soleY-.63,footX+width+.39,soleY-2.03);
     joint.quadraticCurveTo(footX+width+.36,soleY-2.82,footX+width-.08,soleY-3.33);
-    joint.bezierCurveTo(footX+width-.36,soleY-4.54,x+thigh,lerp(rootY,soleY,.4),x+thigh,rootY);
+    joint.bezierCurveTo(footX+width-.36,soleY-4.54,x+thigh,Math.max(hipY,lerp(rootY,soleY,.4)),x+thigh,hipY);
+    if(hipRadius){
+      const crownY=rootY+hipRadius*.32;
+      joint.bezierCurveTo(x+thigh,crownY,x+thigh*.52,rootY,x,rootY);
+      joint.bezierCurveTo(x-thigh*.52,rootY,x-thigh,crownY,x-thigh,hipY);
+      joint.closePath();
+    }
     const toe=p.paw;
     const fur=g.createLinearGradient(0,rootY,0,Math.max(rootY+.1,soleY));
     fur.addColorStop(0,far?p.shade:p.base+'00');fur.addColorStop(.33,far?p.shade:p.base);
@@ -1846,7 +1874,7 @@ function catCoin(g,x,y,r){
       g.restore();
     }
   }
-  function endOnCat(g,c,p,pose,sway,blink,ear,withTail){
+  function endOnCat(g,c,p,pose,sway,blink,ear,earPhase,withTail){
     const rear=c.travelView==='rear',dir=rear?-1:1,run=pose!=='walk',gait=run?runGait:walkGait;
     const cycle=c.gait/TAU,step=Math.sin(c.gait);
     const bob=run?-1.12*step:-.58*Math.cos(2*c.gait),rock=step*(run?.38:.67);
@@ -1873,11 +1901,11 @@ function catCoin(g,x,y,r){
     if(rear){if(withTail)endOnTail(g,p,true,sway*.68+step*.32);}
     else{
       g.translate(-rock*.28,-21.0+(run?.4*step:0));g.rotate(step*.031);g.scale(.90,.90);
-      activityHead(g,p,c.breed,blink,step*.64,ear);
+      FrontPoseArt.travelHead(g,c.breed,blink,earPhase);
     }
     g.restore();
   }
-  function groundCat(g,c,p,pose,sway,blink,ear,withTail){
+  function groundCat(g,c,p,pose,sway,blink,ear,earPhase,withTail){
     const walk=pose==='walk',run=pose==='run'||pose==='dash',moving=walk||run,gait=run?runGait:walkGait;
     const cycle=c.gait/TAU,step=Math.sin(c.gait),crouch=pose==='crouch';
     const backY=run?-14.05-1.05*step:walk?-13.8-.55*Math.cos(2*c.gait):crouch?-11.25:-13.7+.25*sway;
@@ -1888,12 +1916,13 @@ function catCoin(g,x,y,r){
     const rearPhase=moving?cycle:.31,forePhase=moving?cycle-(run?.54:.22):.31;
     strideLeg(g,p,gait,moving?rearPhase+(run?.14:.5):.27,-6.95,hipY+1.25,false,true);
     strideLeg(g,p,gait,moving?forePhase+(run?.13:.5):.2,10.4,shoulderY+1.35,true,true);
-    furBody(g,p,-2.6,backY-.1,13.85,8.55,pitch,'raised',.68*sway+(moving?.32*step:0),withTail);
+    const flank=!moving&&slimSideProfiles[p.kind]?standingSlimFlank:undefined;
+    furBody(g,p,-2.6,backY-.1,13.85,8.55,pitch,'raised',.68*sway+(moving?.32*step:0),withTail,flank);
     const headX=10.8+(run?step*.46:0),headY=shoulderY-(crouch?1.75:1.45)+(run?.32*step:0);
     if(moving&&slimSideProfiles[p.kind])place(g,headX,headY,1,k=>slimNeck(k,p));
     strideLeg(g,p,gait,rearPhase,-14.7,hipY+1.72,false,false);
     strideLeg(g,p,gait,forePhase,4.1,shoulderY+1.48,true,false);
-    place(g,headX,headY,1,k=>moving?activityHead(k,p,c.breed,blink,1,false,true):activityHead(k,p,c.breed,blink,sway,ear));
+    place(g,headX,headY,1,k=>moving?activityHead(k,p,c.breed,blink,1,false,true):relaxedHead(k,c,p,blink,sway,ear,earPhase));
   }
 // The supplied front views are drawn as closed Bézier paint regions in Canvas.
 // Coordinates are relative to the paws and recorded in tenths of a drawing unit.
@@ -3695,8 +3724,8 @@ const FrontPoseArt=(()=>{
     const w=x1-x0,h=y1-y0;
     g.drawImage(source,(x0-left)*density,(y0-top)*density,w*density,h*density,x0,y0,w,h);
   }
-  function head(g,source,cat,angle,lift,flick,pad){
-    const end=cat.neck-10,root=cat.earRoot;
+  function head(g,source,cat,angle,lift,flick,pad,end=cat.neck-10){
+    const root=cat.earRoot;
     g.save();g.translate(0,cat.neck+lift);g.rotate(angle);g.translate(0,-cat.neck);
     if(flick>0){
       const inner=-10,outer=-28;
@@ -3719,7 +3748,7 @@ const FrontPoseArt=(()=>{
     }else slice(g,source,left,top,right,end+pad);
     g.restore();
   }
-  function eye(g,item,dx,dy,tune,closed){
+  function eye(g,item,dx,dy,tune,closed,lidInk){
     const [ox,oy,baseRx,baseRy,color,pupil]=item,x=ox+dx,y=oy+dy;
     const rx=baseRx*tune.eyeSize,ry=baseRy*tune.eyeSize,open=1-closed;
     if(open>0){
@@ -3737,16 +3766,103 @@ const FrontPoseArt=(()=>{
       g.save();g.globalAlpha*=closed;
       g.beginPath();g.moveTo(x-.86*rx,y);
       g.quadraticCurveTo(x,y+.63*ry,x+.86*rx,y);
-      g.strokeStyle=color;g.lineCap='round';g.lineWidth=Math.max(2,rx*.34)*(tune.squintWidth/plainFace.squintWidth);g.stroke();
+      g.strokeStyle=lidInk??color;g.lineCap='round';g.lineWidth=4*tune.squintWidth;g.stroke();
       g.restore();
     }
   }
-  return (g,index,blink,beat,earPhase)=>{
+  function faceModel(index,view){
     const model=models[index]??(models[index]=bake(index)),{cat,muzzle}=model;
-    const tune=faceSettings.front[BREEDS[index].id];
+    const tune=faceSettings[view][BREEDS[index].id];
     const moved=tune.mouthSize!==1||tune.mouthX!==0||tune.mouthY!==0;
     if(moved&&!model.parts)model.parts=separateMuzzle(model.canvas,muzzle,lipMasks[cat.name]);
     const canvas=moved?model.parts.base:model.canvas;
+    return {model,cat,muzzle,tune,moved,canvas};
+  }
+  function features(g,{model,cat,muzzle,tune,moved,lidInk},blink){
+    // The artwork is drawn at one quarter scale. Offsets are in game model units.
+    const mx=muzzle.cx+4*tune.mouthX,my=muzzle.cy+4*tune.mouthY;
+    if(moved&&tune.mouthSize>0){
+      g.save();g.translate(mx,my);g.scale(tune.mouthSize,tune.mouthSize);
+      g.drawImage(model.parts.sprite,muzzle.x-muzzle.cx,muzzle.y-muzzle.cy,muzzle.w,muzzle.h);g.restore();
+    }
+    const mid=(cat.eyes[0][0]+cat.eyes[1][0])/2,ey=4*tune.eyeY;
+    const closed=Number(blink);
+    for(const item of cat.eyes){
+      const ex=4*tune.eyeX+(item[0]-mid)*(tune.eyeGap-1);
+      eye(g,item,ex,ey,tune,closed,lidInk);
+    }
+  }
+  function headCut(leftCheek,rightCheek,join,chin){
+    const drop=chin-join,k=.55228475,shoulder=join+k*drop;
+    const curve=`M ${-leftCheek} ${join} C ${-leftCheek} ${shoulder} ${-leftCheek*k} ${chin} 0 ${chin}
+      C ${rightCheek*k} ${chin} ${rightCheek} ${shoulder} ${rightCheek} ${join}`;
+    const clip=new Path2D(`${curve} Q ${rightCheek+11} ${join-4} ${right} ${join-7}
+      V ${top} H ${left} V ${join-7} Q ${-leftCheek-11} ${join-4} ${-leftCheek} ${join} Z`);
+    return {chin,clip,curve};
+  }
+  // Cut the existing painted head away from the seated torso at the neck.
+  const travelHeadCuts=[
+    [51,51,-85,-59],[56,54,-85,-58],[49,49,-84,-59],
+    [50,49,-82,-55],[50,50,-81,-53],[57,58,-80,-54],
+    [47,46,-81,-58],[55,54,-82,-55],[68,68,-81,-54],
+    [39,38,-85,-69,1.2],[39,38,-84,-69,1.2]
+  ].map(([a,b,join,chin,scale=1])=>({...headCut(a,b,join,chin),scale}));
+  const portraitCuts=[
+    [48,48,-85,-59,'#fcf5e7'],[53,51,-85,-58,'#fdf3de'],[46,46,-84,-59,'#fdf9f0'],
+    [47,46,-82,-55,'#fcf7ec'],[47,47,-81,-53,'#2f3732'],[54,55,-80,-54,'#fdf8ee'],
+    [44,43,-81,-58,'#fff0dc'],[52,51,-82,-55,'#fdf9ef'],[65,65,-81,-54,'#fef1dc'],
+    [34,33,-81,-62,'#fcc7bb'],[35,34,-81,-61,'#fcc481']
+  ].map(([leftCheek,rightCheek,join,chin,fur])=>{
+    const {clip,curve}=headCut(leftCheek,rightCheek,join,chin);
+    return {leftCheek,rightCheek,join,chin,fur,clip,edge:new Path2D(curve)};
+  });
+  function bakePortraitChin({leftCheek,rightCheek,join,chin,fur}){
+    const x=-leftCheek,y=join-15,w=leftCheek+rightCheek,h=chin+2-y;
+    const canvas=document.createElement('canvas');canvas.width=w*density;canvas.height=h*density;
+    const g=canvas.getContext('2d'),pixels=g.createImageData(canvas.width,canvas.height);
+    const [red,green,blue]=[1,3,5].map(i=>parseInt(fur.slice(i,i+2),16));
+    // Cover the seated pose's open neck ink with fur before drawing the portrait outline.
+    for(let col=0;col<canvas.width;col++){
+      const px=x+(col+.5)/density,u=Math.abs(px)/(px<0?leftCheek:rightCheek);
+      const edgeY=join+(chin-join)*Math.sqrt(Math.max(0,1-u*u));
+      const taper=1-u**6,depth=1.2+8.5*taper,fade=2.2+3*taper;
+      for(let row=Math.max(0,Math.floor((edgeY-depth-fade-y)*density));row<canvas.height;row++){
+        const py=y+(row+.5)/density,offset=4*(row*canvas.width+col);
+        pixels.data[offset]=red;pixels.data[offset+1]=green;pixels.data[offset+2]=blue;
+        pixels.data[offset+3]=Math.round(255*ease(clamp01((py-edgeY+depth+fade)/fade)));
+      }
+    }
+    g.putImageData(pixels,0,0);
+    return {canvas,x,y,w,h};
+  }
+  function portrait(g,index,blink=false,earPhase=1,lidInk){
+    const face=faceModel(index,'front'),{canvas,cat}=face,cut=portraitCuts[index];
+    const chin=cut.fill??(cut.fill=bakePortraitChin(cut));
+    const flick=earPhase<1?Math.sin(Math.PI*earPhase):0;
+    g.save();g.scale(.25,.25);g.translate(0,-cut.chin);
+    g.save();g.clip(cut.clip);
+    head(g,canvas,cat,0,0,flick,1,cut.chin+2);
+    g.drawImage(chin.canvas,chin.x,chin.y,chin.w,chin.h);
+    g.restore();
+    g.strokeStyle=BREEDS[index].kind==='black'?'#1a201d':activeCoats[index][1].ink;
+    g.lineWidth=4.65;g.stroke(cut.edge);
+    features(g,{...face,lidInk},blink);
+    g.restore();
+  }
+  function travelHead(g,index,blink,earPhase){
+    const face=faceModel(index,'front-walk'),{canvas,cat}=face;
+    const {chin,clip,scale}=travelHeadCuts[index];
+    const flick=earPhase<1?Math.sin(Math.PI*earPhase):0;
+    g.save();
+    g.scale(.25*scale,.25*scale);g.translate(0,88);
+    g.save();g.clip(clip);
+    head(g,canvas,cat,0,0,flick,1,chin+2);
+    g.restore();
+    features(g,face,blink);
+    g.restore();
+  }
+  function seat(g,index,blink,beat,earPhase){
+    const face=faceModel(index,'front'),{canvas,cat}=face;
     const angle=.052*Math.sin(beat*.68),breath=Math.sin(beat),lift=-1.6*breath;
     const flick=earPhase<1?Math.sin(Math.PI*earPhase):0,neck=cat.neck;
     const sin=Math.sin(angle),cos=Math.cos(angle)-1;
@@ -3769,65 +3885,120 @@ const FrontPoseArt=(()=>{
     }
     slice(g,canvas,left,y-pad,right,bottom);
     g.translate(0,neck+lift);g.rotate(angle);g.translate(0,-neck);
-    // The seated pose is drawn at one quarter scale. Face offsets are in game model units.
-    const mx=muzzle.cx+4*tune.mouthX,my=muzzle.cy+4*tune.mouthY;
-    if(moved&&tune.mouthSize>0){
-      g.save();g.translate(mx,my);g.scale(tune.mouthSize,tune.mouthSize);
-      g.drawImage(model.parts.sprite,muzzle.x-muzzle.cx,muzzle.y-muzzle.cy,muzzle.w,muzzle.h);g.restore();
-    }
-    const mid=(cat.eyes[0][0]+cat.eyes[1][0])/2,ey=4*tune.eyeY;
-    const closed=Number(blink);
-    for(const item of cat.eyes){
-      const ex=4*tune.eyeX+(item[0]-mid)*(tune.eyeGap-1);
-      eye(g,item,ex,ey,tune,closed);
-    }
+    features(g,face,blink);
     g.restore();
-  };
+  }
+  function relaxedFeatures(g,index,blink,lidInk){
+    const face=faceModel(index,'front'),{model,cat,muzzle}=face;
+    model.parts??=separateMuzzle(model.canvas,muzzle,lipMasks[cat.name]);
+    const [near,far]=cat.eyes;
+    g.save();g.scale(.25,.25);
+    g.translate(-(near[0]+far[0])/2,-6-(near[1]+far[1])/2);
+    features(g,{...face,moved:true,lidInk},blink);
+    g.restore();
+  }
+  return {seat,travelHead,portrait,relaxedFeatures};
 })();
 
+const headWithPawsScale=1.18;
+// Square root of the painted head area below the forehead, in model units.
+// Per breed: seated, side travel, front travel, rear travel, relaxed head, peeking.
+const headSizes=[
+  [19.37,23.80,17.54,20.10,24.01,23.36], // 狸花
+  [20.31,23.80,18.48,20.10,24.01,24.55], // 橘猫
+  [19.18,23.80,17.43,20.10,24.01,23.17], // 三花
+  [19.09,23.80,17.37,20.10,24.01,23.04], // 奶牛猫
+  [19.14,23.80,17.40,20.10,24.01,23.10], // 黑猫
+  [21.38,24.93,19.42,22.72,27.15,25.78], // 布偶
+  [19.34,23.80,17.53,19.98,23.87,23.29], // 暹罗
+  [19.98,23.80,18.18,20.10,24.01,24.17], // 银渐层
+  [22.63,25.47,20.55,22.41,26.79,27.30], // 波斯猫
+  [17.99,18.75,18.81,19.56,23.31,21.76], // 无毛猫
+  [18.26,19.98,18.99,19.56,23.31,22.02]  // 阿比西尼亚猫
+];
+function mapPoseScale(c,pose){
+  const [seated,side,front,rear,rest,peek]=headSizes[c.breed];
+  const target=seated*CONFIG.frontSeatScale;
+  switch(pose){
+    case 'face': return CONFIG.frontSeatScale;
+    case 'peek': return target/peek;
+    case 'tail': return target/side;
+    case 'walk':
+    case 'run':
+    case 'dash':
+      return target/(c.travelView==='front'?front:c.travelView==='rear'?rear:side);
+    case 'idle':
+    case 'crouch': return target/rest;
+    case 'lick': return target/(rest*.94);
+    case 'roll': return target/(rest*.98);
+    default: return 1;
+  }
+}
+function frontPaws(g,p){
+  const black=p.kind==='black',fill=black?'#2f3732':p.paw,ink=black?'#1a201d':p.ink;
+  const spread=p.longEars&&p.kind!=='point'?6.15:7.4;
+  for(const side of [-1,1]){
+    g.save();g.translate(side*spread,-.55);g.scale(side,1);
+    shape(g,'M-3.78 .4 C-3.91 -1.48 -2.31 -2.66 -.22 -2.75 C1.88 -2.9 3.61 -1.89 3.78 -.22 C4.04 1.56 2.45 2.42 .5 2.51 Q-3.22 2.9 -3.78 .4Z',fill,ink,1.18);
+    g.restore();
+  }
+}
 
   function catArt(g,c,pose,t,kick=0,withTail=true){
+    g.save();
+    const scale=mapPoseScale(c,pose);
+    g.scale(scale,scale);
+    paintCatPose(g,c,pose,t,kick,withTail);
+    g.restore();
+  }
+  function paintCatPose(g,c,pose,t,kick,withTail){
     const p=activeCoats[c.breed][c.variant],beat=t*(3.2+c.temper)+c.seed,earPhase=(beat%5.7)/.42,ear=earPhase<1;
     const sway=Math.sin(beat)*.83+Math.sin(beat*2.8)*.17,blink=(t+c.seed*.7)%3.8>3.64;
-    if(endOn(c,pose)){endOnCat(g,c,p,pose,sway,blink,ear,withTail);return;}
+    if(endOn(c,pose)){endOnCat(g,c,p,pose,sway,blink,ear,earPhase,withTail);return;}
     if(pose==='lifted'||pose==='fly'){
       const f=c.flight,age=f.u*f.duration;
       const release=ease(clamp((age-f.recoil)/Math.min(.24,(f.duration-f.recoil)*.44),0,1));
       const landing=ease(clamp(1-(f.duration-age)/Math.min(.12,f.duration*.24),0,1));
       carriedCat(g,c,p,kick,release,landing);return;
     }
-    if(pose==='portrait'){g.save();g.translate(0,-6);head(g,PAINT[c.breed][c.variant],c.breed);g.restore();return;}
+    if(pose==='portrait'){
+      g.save();g.translate(0,2);g.scale(.94,.94);
+      FrontPoseArt.portrait(g,c.breed);g.restore();return;
+    }
     if(pose==='tail'){if(withTail)tail(g,p,sway);return;}
     if(pose==='peek'){
-      g.save();g.translate(Math.sin(beat*.8)*1.2,-9+Math.sin(beat*1.3)*.9);g.rotate(Math.sin(beat*.7)*.095);
-      activityHead(g,p,c.breed,blink,Math.sin(beat*.8)*1.35,ear);g.restore();
-      for(const side of [-1,1]){
-        g.save();g.translate(side*7.4,-.4);g.scale(side,1);
-        shape(g,'M-3.78 .4 C-3.91 -1.48 -2.31 -2.66 -.22 -2.75 C1.88 -2.9 3.61 -1.89 3.78 -.22 C4.04 1.56 2.45 2.42 .5 2.51 Q-3.22 2.9 -3.78 .4Z',p.paw,p.ink,1.18);
-        g.restore();
-      }return;
+      g.save();g.translate(Math.sin(beat*.8)*1.1,-.1+Math.sin(beat*1.3)*.64);g.rotate(Math.sin(beat*.7)*.084);
+      g.scale(headWithPawsScale,headWithPawsScale);
+      FrontPoseArt.portrait(g,c.breed,blink,earPhase);g.restore();
+      frontPaws(g,p);return;
     }
     if(pose==='face'){
       g.save();g.scale(.25*c.face,.25);
-      FrontPoseArt(g,c.breed,blink,beat,earPhase);
+      FrontPoseArt.seat(g,c.breed,blink,beat,earPhase);
       g.restore();return;
     }
+    const slim=Boolean(slimSideProfiles[p.kind]);
     if(pose==='lick'){
-      furBody(g,p,-4,-8,12.8,8.2,-.12,'curled',sway,withTail);activityFoot(g,-11,-2,p,1.16);activityFoot(g,4,-2,p,1.06);
+      furBody(g,p,-4,-8,12.8,8.2,-.12,'curled',sway,withTail,slim?restingSlimFlank:undefined);
+      activityFoot(g,-11,-2,p,1.16);activityFoot(g,4,-2,p,1.06);
       const lap=Math.sin(beat*2.8);
       g.save();g.translate(6,-10+lap*.9);g.rotate(.36+lap*.10);g.scale(.94,.94);
-      activityHead(g,p,c.breed,true);if(p.kind!=='black')oval(g,2.4,6.1,1.65,2.4+lap*.75,'#e89495');g.restore();
+      relaxedHead(g,c,p,true);if(p.kind!=='black')oval(g,2.4,6.1,1.65,2.4+lap*.75,'#e89495');g.restore();
       activityFoot(g,10.5,-5.1+lap*.55,p,-.57,true);return;
     }
     const resting=pose==='roll';
-    if(!resting&&pose!=='belly'){groundCat(g,c,p,pose,sway,blink,ear,withTail);return;}
+    if(!resting&&pose!=='belly'){groundCat(g,c,p,pose,sway,blink,ear,earPhase,withTail);return;}
     if(resting)kick=.28*Math.sin(beat*1.4);
-    furBody(g,p,-2,-11,resting?13.85:12.8,8.6,-.11,'curled',sway,withTail);
+    furBody(g,p,-2,-11,resting?13.85:12.8,8.6,-.11,'curled',sway,withTail,resting&&slim?restingSlimFlank:undefined);
     oval(g,-2,-11,9.2,6.6,p.cream);
     if(resting&&p.kind!=='black'){oval(g,-2,-10.7,4.8,3.7,coatMix(p.cream,p.pad,.43));shape(g,'M-3.45 -10.9 Q-2.2 -9.15 -.85 -10.8',null,p.pad,.58);}
     activityFoot(g,-11,-18-kick*2,p,-.80+kick*.45,true);activityFoot(g,-8,-3+kick*1.3,p,.83-kick*.5,true);
     activityFoot(g,3,-20+kick*2,p,.55-kick*.45,true);activityFoot(g,3,-4-kick,p,-.50+kick*.4,true);
-    place(g,11,-11,resting?.98:.83,k=>{k.rotate(.84+sway*.09);activityHead(k,p,c.breed,blink);});
+    place(g,11,-11,resting?.98:.83,k=>{
+      k.rotate(.84+sway*.09);
+      if(resting)relaxedHead(k,c,p,blink);
+      else activityHead(k,p,c.breed,blink);
+    });
   }
   const scoopRim={y:-1,rx:13.5,ry:7.6,tilt:-.25},scoopHitAngle=-.58;
   function scoopArt(g){
@@ -4966,10 +5137,11 @@ tapStamp.width=tapStamp.height=Math.ceil(CONFIG.hitPadding+8)*2+1;
 const tapInk=tapStamp.getContext('2d',{willReadFrequently:true});
 function inkDistance(c,pt,scale,padding,withTail){
   const pose=fieldPose(c.mode),size=c.size;
-  const anchor=(pose==='peek'?-10:-13)*size;
+  const reach=mapPoseScale(c,pose)*size;
+  const anchor=(pose==='peek'?-10:-13)*reach;
   const sink=coverSink(c),feet=c.y+sink;
   const x=(pt.x-c.x)/scale,y=anchor+(pt.y-feet-anchor)/scale;
-  if(Math.abs(x)>36*size+padding||y< -52*size-padding||y>13*size+padding)return Infinity;
+  if(Math.abs(x)>44*reach+padding||y< -52*reach-padding||y>18*reach+padding)return Infinity;
   // 只在落指处取一小块毛色像素。耳朵抽动、四爪伸展和尾巴摆动都跟随当前绘制的姿势。
   const half=Math.ceil(padding),side=half*2+1;
   if(tapStamp.width<side)tapStamp.width=tapStamp.height=side;
@@ -5122,14 +5294,11 @@ function cardLanding(card){
     y:(rect.top+rect.height*.70-park.top-view.oy)/view.s-feel.y};
 }
 function paintCardCat(canvas,breed){
-  const g=canvas.getContext('2d'),scale=3;
-  g.setTransform(scale,0,0,scale,canvas.width/2,canvas.height-40);pen(g);
-  const coat=PAINT[breed][1];
-  head(g,coat,breed);
-  for(const side of [-1,1])place(g,side*8.2,9.2,1,k=>{
-    k.scale(1,.72);
-    foot(k,0,0,coat);
-  });
+  const g=canvas.getContext('2d'),scale=3.05;
+  g.resetTransform();g.clearRect(0,0,canvas.width,canvas.height);
+  g.setTransform(scale,0,0,scale,canvas.width/2,canvas.height-13);pen(g);
+  place(g,0,-.25,headWithPawsScale,k=>FrontPoseArt.portrait(k,breed));
+  frontPaws(g,activeCoats[breed][1]);
 }
 function selectBreed(card,button){
   if(game.modal||card.doneAt!==null)return;
@@ -5152,7 +5321,7 @@ function mountTaskCards(animate=false){
     const portrait=document.createElement('span'),art=document.createElement('canvas'),name=document.createElement('span');
     node.className='task-card'+(animate?' incoming':'');node.dataset.breed=card.breed;node.setAttribute('role','listitem');
     badge.className='task-count';badge.textContent=card.count+'/'+card.goal;
-    portrait.className='task-portrait';art.width=120;art.height=104;art.setAttribute('aria-hidden','true');
+    portrait.className='task-portrait';art.width=128;art.height=106;art.setAttribute('aria-hidden','true');
     paintCardCat(art,card.breed);portrait.append(art);
     name.className='task-name';name.textContent=BREEDS[card.breed].name;
     button.type='button';button.className='task-card-button';
@@ -5398,10 +5567,13 @@ function tickField(dt){
   if(round.phase==='active'&&!game.wind)fillField();
   game.effects=game.effects.filter(e=>game.t-e.start<e.duration);checkTransitions();
 }
-const stamp=document.createElement('canvas'),rim=document.createElement('canvas');stamp.width=stamp.height=rim.width=rim.height=144;
+const stampSpan=104,stampX=51,stampY=72;
+const stamp=document.createElement('canvas'),rim=document.createElement('canvas');
+stamp.width=stamp.height=rim.width=rim.height=2*stampSpan;
 const stampG=stamp.getContext('2d'),rimG=rim.getContext('2d');
-function clearCoatStamp(x,y){
-  stampG.setTransform(1,0,0,1,0,0);stampG.clearRect(0,0,144,144);stampG.setTransform(2,0,0,2,x,y);pen(stampG);
+function clearCoatStamp(){
+  stampG.setTransform(1,0,0,1,0,0);stampG.clearRect(0,0,stamp.width,stamp.height);
+  stampG.setTransform(2,0,0,2,2*stampX,2*stampY);pen(stampG);
 }
 function paintSilhouette(source,ink,radius,fill,cutout=false){
   const {width,height}=source;
@@ -5464,16 +5636,16 @@ function showCat(g,c,x,y,scale,pose,face=c.face,kick=0,rotation=0,hintOpacity=0)
   g.scale(s*face,s);
   const flash=c.state==='air'&&c.flight.direct&&game.visual<c.flight.liftAt+CONFIG.hitFeedback.catFlash;
   if(flash||hintOpacity){
-    clearCoatStamp(75,112);catArt(stampG,c,pose,time,kick);
+    clearCoatStamp();catArt(stampG,c,pose,time,kick);
   }
   if(hintOpacity){
     paintSilhouette(stamp,rimG,c.breed>=7&&pose!=='face'?8:5.5,'#fff',true);
-    g.save();g.globalAlpha*=hintOpacity;g.drawImage(rim,-37.5,-56,72,72);g.restore();
+    g.save();g.globalAlpha*=hintOpacity;g.drawImage(rim,-stampX,-stampY,stampSpan,stampSpan);g.restore();
   }
   if(flash){
     stampG.setTransform(1,0,0,1,0,0);
     stampG.globalCompositeOperation='source-in';stampG.fillStyle='#fff';stampG.fillRect(0,0,stamp.width,stamp.height);
-    stampG.globalCompositeOperation='source-over';g.drawImage(stamp,-37.5,-56,72,72);
+    stampG.globalCompositeOperation='source-over';g.drawImage(stamp,-stampX,-stampY,stampSpan,stampSpan);
   }else catArt(g,c,pose,time,kick);
   g.restore();
 }
@@ -5499,14 +5671,16 @@ function drawGlance(g,c){
   const age=game.t-glance.start,remaining=c.until-game.t;
   const blinkTime=age-glance.blinkAt+.07;
   const blink=blinkTime<0?1:Math.abs(blinkTime%glance.blinkEvery-.07)/.07;
-  const open=1-.94*Math.max(0,1-blink);
+  const open=Math.min(1,blink),lidWidth=faceSettings.front[BREEDS[c.breed].id].squintWidth;
   const look=glanceDirection(glance,age);
   g.save();g.translate(spot.eyes.x,spot.eyes.y);
   g.globalAlpha*=.91*ease(clamp(Math.min(age/.13,remaining/.14),0,1));
   for(const side of [-1,1]){
     const x=side*3.85;
-    oval(g,x,0,2.65,2.52*open,'#f5edcc');
-    if(open>.2)oval(g,x+look,-.14,1.35,1.94*open,'#324237');
+    if(open>.45){
+      oval(g,x,0,2.65,2.52*open,'#f5edcc');
+      oval(g,x+look,-.14,1.35,1.94*open,'#324237');
+    }else line(g,[x-2.35,0,x+2.35,0],'#f5edcc',lidWidth);
   }
   g.restore();
 }
@@ -5554,7 +5728,8 @@ function drawCat(g,c,hint){
   if(!air&&!held&&pose!=='tail'&&pose!=='peek'){
     if(sink){g.save();g.globalAlpha*=1-clamp(sink/(12*c.size),0,1);}
     const vertical=endOn(c,pose);
-    oval(g,c.x,c.y+1,(vertical?9.35:12)*c.size,vertical?3.8:3,'#5e705440');
+    const footprint=mapPoseScale(c,pose);
+    oval(g,c.x,c.y+1,(vertical?9.35:12)*c.size*footprint,vertical?3.8:3*footprint,'#5e705440');
     if(sink)g.restore();
     if(!sink&&pose==='run'&&c.speed>165&&Math.cos(c.gait)>.12){
       const trail=c.travelView==='rear'?1:-1;
@@ -5873,7 +6048,8 @@ function fillAlbum(){
     card.className='breed'+(i>=7?' rare':'');card.dataset.breed=i;
     art.width=96;art.height=72;art.setAttribute('aria-hidden','true');const g=art.getContext('2d');pen(g);
     const saved=[0,1,2].find(v=>lodge.masks[i]&(1<<v));
-    showCat(g,{breed:i,size:1,variant:saved??1,seed:i,temper:1,gait:0,speed:0,face:1},48,56,1.98,'peek',1);
+    const cat={breed:i,size:1,variant:saved??1,seed:i,temper:1,gait:0,speed:0,face:1};
+    showCat(g,cat,48,60,1.78/mapPoseScale(cat,'peek'),'peek',1);
     name.textContent=b.name;sub.textContent='本次已救 '+game.breeds[i]+' 只';
     const [min,max]=catBountyRange(b),rate=CONFIG.coinTiers[b.tier],pay=document.createElement('small');
     pay.textContent=rate.name+' · '+min+'–'+max+' 币';
